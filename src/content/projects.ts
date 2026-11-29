@@ -31,8 +31,10 @@ export type Project = {
   /** The opening sentence of the project's own page. */
   lead: string;
   image?: ProjectImage;
-  /** A small cut of the capture for the home list (see scripts/make-thumbs.mjs). Only where a real capture exists. */
+  /** A small cut of the capture for the home list (see scripts/make-thumbs.mjs). Only where a real capture exists, or the project's own logo. */
   thumb?: { src: string; srcLight?: string };
+  /** The project's own logo mark, shown before its name on its page. Decorative: the name beside it says it. */
+  logo?: { src: string; srcLight?: string; width: number; height: number };
   facts: [label: string, value: string][];
   links?: { label: string; href: string }[];
   sections: ProjectSection[];
@@ -227,6 +229,76 @@ export const projects: Project[] = [
       {
         label: "Where it stands",
         text: "The core workflow is built: proposals, client approval, milestones, invoices and PDF export. The site stays up as a showcase, but it isn’t taking sign-ups or waitlist entries.",
+      },
+    ],
+  },
+  {
+    slug: "afterred",
+    name: "AfterRed",
+    kind: "Software",
+    // Nothing is built yet. Every claim here is a plan from the repo's README; update it as the code lands.
+    status: "Planning",
+    meta: "Planning · Public alpha planned for June 2027",
+    summary: "A free desktop app that compares a failed GitHub Actions run with the last one that passed.",
+    tags: ["Electron", "TypeScript", "SQLite"],
+    lead: "A free, open-source desktop app for GitHub Actions. When a run fails, it compares it with the last run that passed, shows what changed, and tells you whether you’ve seen that failure before.",
+    image: {
+      src: "/projects/afterred.webp",
+      width: 1600,
+      height: 1000,
+      alt: "AfterRed concept mockup: a failed run’s job timeline and log beside findings about what changed since the last passing run",
+      caption: "A concept mockup with sample data. Nothing is built yet.",
+      scroll: true,
+    },
+    // The logo, not a capture: there's no app to capture yet.
+    thumb: { src: "/work/thumbs/afterred-dark.webp", srcLight: "/work/thumbs/afterred-light.webp" },
+    logo: { src: "/afterred/mark-dark.svg", srcLight: "/afterred/mark-light.svg", width: 87, height: 31 },
+    facts: [
+      ["Status", "Planning, no code yet"],
+      ["Planned stack", "Electron, React, TypeScript, SQLite"],
+      ["Licence", "Apache-2.0, free"],
+      ["Public alpha", "Planned for June 2027"],
+    ],
+    links: [
+      { label: "Project page", href: "/afterred" },
+      { label: "Repo and plan", href: "https://github.com/jaineeldev/afterred" },
+      { label: "Share a CI failure", href: "https://github.com/jaineeldev/afterred/issues/new?template=ci-failure-story.yml" },
+    ],
+    sections: [
+      {
+        label: "The problem",
+        lead: "Getting the error out of a failed CI run is usually the quick part. Working out what it means is the slow part.",
+        text: "Is it new, is it the flaky test again, or did something change since the last green run? GitHub shows one run at a time and deletes logs after its retention period, so the history you’d need is often gone.",
+      },
+      {
+        label: "What it will do",
+        items: [
+          "Pick the last passing run on the same workflow, branch and event, say why it chose it, and let you change it.",
+          "Show what changed in between: commits, lockfile and dependency versions, job durations and the runner image.",
+          "Label every finding by how sure it is: Confirmed, Possible factor, Historical pattern or Unknown.",
+          "Recognise failures it has seen before, and keep logs on your machine after GitHub deletes them.",
+        ],
+      },
+      {
+        label: "A decision I’d defend",
+        lead: "Local-first and read-only.",
+        text: "There’s no account and no server, so nothing holds your GitHub token or logs except your own computer. It signs in through a GitHub App with read-only access, so it can’t change your code. The cost is that version 1 has no shared team view.",
+      },
+      {
+        label: "A second decision I’d defend",
+        lead: "No AI in the core.",
+        text: "Every finding comes from rules you can check, and shows the evidence behind it. A tool that guesses about why your build failed has to be right every time to be trusted; one that shows its working only has to be honest.",
+      },
+      {
+        label: "The hard part",
+        items: [
+          "Recognising the same failure twice. Error text changes between runs (timestamps, IDs, temp paths), so it will be normalised before it’s fingerprinted.",
+          "Choosing the right baseline. The nearest earlier passing run on the same workflow, branch and event, explained, with a manual override for when that guess is wrong.",
+        ],
+      },
+      {
+        label: "Where it stands",
+        text: "The name, logo, interface mockups and roadmap are done. December 2026 is for talking to developers and testing failure fingerprinting on real logs, before the build starts in 2027.",
       },
     ],
   },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactLine from "@/components/ContactLine";
@@ -76,6 +77,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const release = project.slug === "blimo" ? await latestBlimoRelease() : null;
+  const logo = project.logo;
   const meta = release ? ["Live", `v${release.version}`, release.month].filter(Boolean).join(" · ") : project.meta;
 
   return (
@@ -90,7 +92,29 @@ export default async function ProjectPage({ params }: Props) {
           <span aria-hidden>←</span> Work
         </Link>
 
-        <h1 className="mt-9 text-balance font-display text-[clamp(2.2rem,7vw,3.2rem)] font-bold leading-none tracking-[-0.03em] text-fg">
+        <h1 className="mt-9 flex flex-wrap items-center gap-x-[0.3em] gap-y-2 text-balance font-display text-[clamp(2.2rem,7vw,3.2rem)] font-bold leading-none tracking-[-0.03em] text-fg">
+          {logo && (
+            <span aria-hidden className="flex-none">
+              <Image
+                src={logo.src}
+                alt=""
+                width={logo.width}
+                height={logo.height}
+                unoptimized
+                className={`h-[0.62em] w-auto ${logo.srcLight ? "themed-dark" : ""}`}
+              />
+              {logo.srcLight && (
+                <Image
+                  src={logo.srcLight}
+                  alt=""
+                  width={logo.width}
+                  height={logo.height}
+                  unoptimized
+                  className="themed-light h-[0.62em] w-auto"
+                />
+              )}
+            </span>
+          )}
           {project.name}
         </h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-dim">

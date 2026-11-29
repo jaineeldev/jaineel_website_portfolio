@@ -61,6 +61,13 @@ export default async function Home() {
           </h2>
           <ul className="grid max-w-[36em] gap-1 text-fg-muted">
             <li>{minor ? `Blimo ${minor} is out for Windows and Mac, with 60+ downloads so far.` : "Blimo is out for Windows and Mac, with 60+ downloads so far."}</li>
+            <li>
+              Planning{" "}
+              <Link href="/afterred" className="link-draw text-fg transition-colors duration-300 hover:text-accent">
+                AfterRed
+              </Link>
+              , a free desktop app for debugging GitHub Actions failures.
+            </li>
             <li>Looking for my first developer or security role.</li>
             <li>Learning C.</li>
           </ul>

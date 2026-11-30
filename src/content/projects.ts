@@ -246,7 +246,7 @@ export const projects: Project[] = [
       src: "/projects/afterred.webp",
       width: 1600,
       height: 1000,
-      alt: "AfterRed concept mockup: a failed run’s job timeline and log beside findings about what changed since the last passing run",
+      alt: "AfterRed concept mockup: a verdict card saying Probably not your change, above a failed run’s job timeline, beside findings about what changed since the last passing run",
       caption: "A concept mockup with sample data. Nothing is built yet.",
       scroll: true,
     },

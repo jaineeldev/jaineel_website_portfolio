@@ -46,12 +46,26 @@ type Shot = { src: string; width: number; height: number; show: number; alt: str
 const HERO_SHOT: Shot = {
   src: "/afterred/workspace.webp",
   width: 2400,
-  height: 1500,
+  height: 1800,
   show: 1280,
-  alt: "The AfterRed run workspace: recent runs on the left, a failed run's job timeline and highlighted log in the middle, and findings about what changed since the last passing run on the right.",
+  alt: "The AfterRed run workspace: a verdict card saying Probably not your change at the top, a failed run's job timeline and highlighted log below it, and findings about what changed since the last passing run on the right.",
 };
 
 const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
+  {
+    title: "A straight answer first",
+    body: [
+      "Before any logs, AfterRed will tell you what it thinks: probably your change, probably flaky, or a known problem that keeps coming back.",
+      "The evidence sits right under it, so you can check its working. It says “probably” because these are patterns, not proof.",
+    ],
+    shot: {
+      src: "/afterred/verdict.webp",
+      width: 1720,
+      height: 496,
+      show: 860,
+      alt: "A verdict card: Probably not your change. This exact failure has happened 7 times in the last 30 days on 6 different commits and passed on re-run 5 times. One thing did change in this commit, a Prisma version bump, so if it still fails after a re-run, start there.",
+    },
+  },
   {
     title: "Compared with the last green run",
     body: [
@@ -84,14 +98,14 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     title: "Seen it before?",
     body: [
       "AfterRed will fingerprint every failure, ignoring the parts that change between runs, like timestamps and IDs. So it can tell a new failure from the flaky test that's failed seven times this month.",
-      "Your runs list says which is which before you open anything.",
+      "Each failure gets its own page, a bit like an issue in Sentry: every time it happened, whether a re-run fixed it, and what those runs have in common.",
     ],
     shot: {
-      src: "/afterred/runs.webp",
-      width: 2000,
-      height: 724,
-      show: 1000,
-      alt: "The runs list: failed runs first, tagged Possibly intermittent, New failure, Seen before or Previously resolved, under totals for the last seven days.",
+      src: "/afterred/failure.webp",
+      width: 2400,
+      height: 1800,
+      show: 1100,
+      alt: "The failure history page for ECONNRESET in checkout, creates order: seen 7 times, passed on re-run 5 of 6, first seen 31 October, a 30-day strip of the days it failed, a table of every run it failed in, and what every occurrence has in common.",
     },
   },
   {

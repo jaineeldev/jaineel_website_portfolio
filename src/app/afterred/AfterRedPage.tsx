@@ -126,6 +126,10 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
 
 const QUESTIONS: [string, string][] = [
   [
+    "Is it like Sentry?",
+    "In spirit. Sentry groups errors from your live app and tells you which are new and which keep coming back. AfterRed will do the same for your CI failures, on your own computer.",
+  ],
+  [
     "Can I use it yet?",
     "Not yet. It's at the planning stage: the design and the roadmap are done, and December 2026 is for talking to developers and testing the hardest part on real logs. A public alpha is planned for June 2027. Watch the repo on GitHub to hear when it's out.",
   ],
@@ -277,7 +281,11 @@ export default function AfterRedPage() {
             {...opening(markDelay + 0.1)}
             className="mt-6 max-w-[42ch] font-display text-[1.05rem] font-medium leading-[1.18] tracking-[-0.018em] text-fg-muted sm:mt-8 sm:max-w-[36ch] md:mx-auto md:text-balance sm:text-[clamp(1.25rem,2.6vw,2rem)]"
           >
-            For the moment your CI goes red. See what changed since it last passed, and whether you&apos;ve seen this failure before.
+            Your CI failed. Was it your change, or the flaky test again?
+          </motion.p>
+          <motion.p {...opening(markDelay + 0.18)} className={`mt-5 max-w-[46ch] md:mx-auto md:text-balance ${BODY}`}>
+            Think Sentry, but for CI failures. AfterRed will compare the failed run with the last one that passed, show what changed,
+            and recognise failures it&apos;s seen before, so you get an answer instead of a wall of logs.
           </motion.p>
 
           <motion.div {...opening(markDelay + 0.25)} className="mt-12 sm:mt-16">

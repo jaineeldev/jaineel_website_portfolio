@@ -4,7 +4,7 @@ import AfterRedPage from "./AfterRedPage";
 export const metadata: Metadata = {
   title: "AfterRed",
   description:
-    "A free, open-source desktop app for GitHub Actions. When a run fails, it compares it with the last run that passed, shows what changed, and tells you whether you've seen that failure before. In planning.",
+    "Your CI failed. Was it your change, or the flaky test again? A free, open-source desktop app for GitHub Actions that will tell you: like Sentry, but for CI failures. In planning.",
   alternates: { canonical: "/afterred" },
 };
 

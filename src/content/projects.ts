@@ -239,9 +239,9 @@ export const projects: Project[] = [
     // Nothing is built yet. Every claim here is a plan from the repo's README; update it as the code lands.
     status: "Planning",
     meta: "Planning · Public alpha planned for June 2027",
-    summary: "A free desktop app that compares a failed GitHub Actions run with the last one that passed.",
+    summary: "Tells you whether a failed GitHub Actions run was your change, or the flaky test again.",
     tags: ["Electron", "TypeScript", "SQLite"],
-    lead: "A free, open-source desktop app for GitHub Actions. When a run fails, it compares it with the last run that passed, shows what changed, and tells you whether you’ve seen that failure before.",
+    lead: "Your CI failed. Was it your change, or the flaky test again? AfterRed is a free, open-source desktop app that will answer that. Think Sentry, but for CI failures: it compares a failed run with the last one that passed, shows what changed, and recognises failures it’s seen before.",
     image: {
       src: "/projects/afterred.webp",
       width: 1600,

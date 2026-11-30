@@ -66,7 +66,7 @@ export default async function Home() {
               <Link href="/afterred" className="link-draw text-fg transition-colors duration-300 hover:text-accent">
                 AfterRed
               </Link>
-              , a free desktop app for debugging GitHub Actions failures.
+              , which tells you whether a failed CI build was your change or a flaky test.
             </li>
             <li>Looking for my first developer or security role.</li>
             <li>Learning C.</li>

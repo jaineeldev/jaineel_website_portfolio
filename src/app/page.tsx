@@ -62,11 +62,11 @@ export default async function Home() {
           <ul className="grid max-w-[36em] gap-1 text-fg-muted">
             <li>{minor ? `Blimo ${minor} is out for Windows and Mac, with 60+ downloads so far.` : "Blimo is out for Windows and Mac, with 60+ downloads so far."}</li>
             <li>
-              Planning{" "}
+              Building{" "}
               <Link href="/afterred" className="link-draw text-fg transition-colors duration-300 hover:text-accent">
                 AfterRed
               </Link>
-              , which tells you whether a failed CI build was your change or a flaky test.
+              , which tells you whether a failed CI build was your change or a flaky test. Its first piece works today.
             </li>
             <li>Looking for my first developer or security role.</li>
             <li>Learning C.</li>

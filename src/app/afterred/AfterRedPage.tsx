@@ -6,11 +6,26 @@ import { motion } from "framer-motion";
 import ThemeToggle from "@/components/ThemeToggle";
 
 // Built on the same pieces as the Blimo page, so the two product pages feel like one site.
-// Nothing here is built yet: every line is the plan from the AfterRed repo. Keep it honest as the code lands.
+// afterred-check works today; everything about the desktop app is still the plan. Keep the two apart as the code lands.
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const GITHUB = "https://github.com/jaineeldev/afterred";
 const STORY_FORM = `${GITHUB}/issues/new?template=ci-failure-story.yml`;
+const CLI = `${GITHUB}/tree/main/cli#readme`;
+
+// Real output from afterred-check on vitejs/vite (30 Nov 2026), with lines shortened to fit.
+const TERMINAL = `$ node src/cli.ts vitejs/vite
+
+17 of 30 failed runs (57%) failed with
+an error that also happened on another
+commit.
+
+KEEPS COMING BACK
+ 1  FAIL hmr.spec.ts > acceptExports > …
+    Error: Timeout waiting for browser logs
+    seen before · 7 commits · 7 runs
+    last 26 minutes ago · first 3 days ago
+    Build&Test: node-26, windows-latest`;
 const NAME = "AfterRed";
 
 const HIDDEN = { opacity: 0, y: 14, filter: "blur(4px)" };
@@ -97,7 +112,7 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
   {
     title: "Seen it before?",
     body: [
-      "AfterRed will fingerprint every failure, ignoring the parts that change between runs, like timestamps and IDs. So it can tell a new failure from the flaky test that's failed seven times this month.",
+      "AfterRed fingerprints every failure, ignoring the parts that change between runs, like timestamps and IDs. So it can tell a new failure from the flaky test that's failed seven times this month. This part already works, in afterred-check.",
       "Each failure gets its own page, a bit like an issue in Sentry: every time it happened, whether a re-run fixed it, and what those runs have in common.",
     ],
     shot: {
@@ -145,7 +160,7 @@ const QUESTIONS: [string, string][] = [
   ],
   [
     "Can I use it yet?",
-    "Not yet. It's at the planning stage: the design and the roadmap are done, and December 2026 is for talking to developers and testing the hardest part on real logs. A public alpha is planned for June 2027. Watch the repo on GitHub to hear when it's out.",
+    "Part of it. afterred-check, a small command-line tool, works today: point it at any GitHub repo and it lists the failures that keep coming back. The desktop app's design and roadmap are done, and its public alpha is planned for June 2027. Watch the repo on GitHub to hear when it's out.",
   ],
   [
     "Does it replace GitHub Actions?",
@@ -216,12 +231,12 @@ function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
 function Actions({ centred = false }: { centred?: boolean }) {
   return (
     <div className={`flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 ${centred ? "md:justify-center" : ""}`}>
-      <a href={STORY_FORM} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
-        <span>Share a CI failure</span>
+      <a href={CLI} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
+        <span>Try afterred-check</span>
         <ArrowRight className="transition-transform duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
       </a>
-      <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-        <span>Follow on GitHub</span>
+      <a href={STORY_FORM} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+        <span>Share a CI failure</span>
       </a>
     </div>
   );
@@ -230,7 +245,7 @@ function Actions({ centred = false }: { centred?: boolean }) {
 function Details() {
   return (
     <p className="mt-6 font-mono text-[0.65625rem] uppercase tracking-[0.22em] text-fg-dim">
-      Planning · Public alpha planned for June 2027 · Free and open source
+      afterred-check works today · Desktop alpha planned for June 2027 · Free and open source
     </p>
   );
 }
@@ -306,13 +321,43 @@ export default function AfterRedPage() {
             <Actions centred />
             <Details />
             <p className={`mt-4 max-w-[46ch] md:mx-auto ${BODY}`}>
-              There&apos;s nothing to download yet. I&apos;m planning it in public and talking to developers first.
+              The desktop app isn&apos;t built yet, but its first piece works: afterred-check lists the failures in any repo that keep
+              coming back.
             </p>
           </motion.div>
 
           <motion.div {...opening(markDelay + 0.4)} className="mt-16 sm:mt-24">
             <Frame shot={HERO_SHOT} priority />
           </motion.div>
+        </div>
+      </section>
+
+      <section className={SECTION}>
+        <div className={`grid ${COLUMN} grid-cols-1 items-center gap-y-10 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-x-16`}>
+          <div>
+            <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
+              Already working: afterred-check
+            </motion.h2>
+            <motion.p {...onScroll(0.07)} className={`mt-6 max-w-[48ch] ${BODY}`}>
+              The first piece of AfterRed runs today. Point it at any GitHub repo and it reads the recent failed runs, matches the
+              ones that are the same problem, and lists the failures that keep coming back.
+            </motion.p>
+            <motion.p {...onScroll(0.14)} className={`mt-6 max-w-[48ch] ${BODY}`}>
+              I tested it on 8 big open-source projects, including Vite, Next.js and Prisma. In about 6 out of 10 failed runs, the
+              error had already happened on a different commit.
+            </motion.p>
+            <motion.div {...onScroll(0.21)} className="mt-8">
+              <a href={CLI} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+                <span>Try it on your repo</span>
+              </a>
+            </motion.div>
+          </div>
+          <motion.figure {...onScroll(0.14)} className="min-w-0">
+            <pre className="overflow-x-auto border border-border bg-raise p-5 font-mono text-[0.75rem] leading-[1.7] text-fg-muted sm:p-7 sm:text-[0.8125rem]">
+              {TERMINAL}
+            </pre>
+            <figcaption className={CAPTION}>Real output, vitejs/vite, 30 Nov 2026</figcaption>
+          </motion.figure>
         </div>
       </section>
 
@@ -378,7 +423,8 @@ export default function AfterRedPage() {
             <Details />
           </motion.div>
           <motion.p {...onScroll(0.4)} className={`mt-10 max-w-[52ch] md:mx-auto md:text-balance ${BODY}`}>
-            Everything on this page is the plan, not a finished app. It will change as developers tell me what they need.
+            Apart from afterred-check, everything on this page is the plan, not a finished app. It will change as developers tell
+            me what they need.
           </motion.p>
 
           <motion.div

@@ -31,7 +31,7 @@ const BACKGROUND: { what: string; note?: string; when: string }[] = [
     note: "(Computer Science major planned)",
     when: "Starting 2027",
   },
-  { what: "Balmoral State High School", when: "2016 to 2021" },
+  { what: "Queensland Certificate of Education", when: "2021" },
   { what: "Certificate III in Aviation (Remote Pilot)", when: "" },
 ];
 

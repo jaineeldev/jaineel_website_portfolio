@@ -35,18 +35,13 @@ export default function ThemeToggle() {
     } catch {}
   }
 
-  const label = theme === "dark" ? "Light" : "Dark";
   const aria = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
+  // Both words show; the current one is underlined (from the theme attribute in CSS, so there's no flash).
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={aria}
-      suppressHydrationWarning
-      className="relative font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted transition-colors duration-300 before:absolute before:-inset-x-3 before:-inset-y-3 before:content-[''] hover:text-accent"
-    >
-      {label}
+    <button type="button" onClick={toggle} aria-label={aria} suppressHydrationWarning className="mode">
+      <span>Dark</span>
+      <span>Light</span>
     </button>
   );
 }

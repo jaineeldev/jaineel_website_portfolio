@@ -12,10 +12,10 @@ function brisbaneTime(): string {
 }
 
 /**
- * "Brisbane, 3:42 pm. Available for work." The time appears once the page has loaded, because the server
- * can't know it, and keeps itself current. Useful to a recruiter in another time zone.
+ * "Brisbane, 3:42 pm" in the hero's top bar. The time appears once the page has loaded, because the server can't
+ * know it, and keeps itself current. Useful to a recruiter in another time zone.
  */
-export default function LocalTime() {
+export default function Clock() {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,5 +25,5 @@ export default function LocalTime() {
     return () => window.clearInterval(id);
   }, []);
 
-  return <>Brisbane{time ? `, ${time}` : ", AU"}. Available for work.</>;
+  return <>Brisbane, {time ?? "Australia"}</>;
 }

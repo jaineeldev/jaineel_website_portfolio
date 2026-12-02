@@ -49,6 +49,18 @@ doesn't produce the Cloudflare bundle.
    These are read in `src/app/api/spotify/now-playing/route.ts`. If any are
    missing, the route returns `{ isPlaying: false }` — the site doesn't crash,
    the "now playing" widget just stays empty.
+
+   The "Playing" line (Steam) needs two more, also as Secrets:
+
+   | Name | Where to get it |
+   |---|---|
+   | `STEAM_API_KEY` | https://steamcommunity.com/dev/apikey |
+   | `STEAM_ID` | Your 64-bit Steam ID (17 digits, starts `7656119`) |
+
+   Set Steam's Privacy → "Game details" to **Public**, or Steam won't name the
+   game you're in. These are read in `src/app/api/steam/now-playing/route.ts`,
+   which answers `{ isPlaying: false, reason }` the same way when anything is
+   missing or nothing is on.
 3. **Trigger a deploy.** The build runs `opennextjs-cloudflare build`, which
    emits `.open-next/worker.js` + `.open-next/assets/`. Wrangler picks up
    `wrangler.toml` and uploads the worker.
@@ -57,7 +69,7 @@ doesn't produce the Cloudflare bundle.
 
 ```
 cp .dev.vars.example .dev.vars
-# fill in the three Spotify values
+# fill in the Spotify values (and the two Steam ones)
 npm run cf:preview
 ```
 

@@ -26,6 +26,7 @@ Checks: `npm run typecheck` and `npm run lint`.
 - `src/app/work/[slug]`: the project pages
 - `src/app/blimo`: Blimo's download page
 - `src/app/api/spotify/now-playing`: the "Listening to" line (needs the Spotify secrets in DEPLOYMENT.md)
+- `src/app/api/steam/now-playing`: the "Playing" line under it (needs the Steam secrets in DEPLOYMENT.md)
 - `next.config.ts`: security headers, redirects
 - `scripts/`: image, thumbnail, OG and résumé generators, and the Spotify token helper
 

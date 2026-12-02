@@ -18,6 +18,11 @@ async function loadGoogleFont(family: string, weight: number): Promise<ArrayBuff
   return await (await fetch(match[1])).arrayBuffer();
 }
 
+// The site's dark tokens (globals.css). The cyan stays the mascot's own.
+const GROUND = "#0a0a0a";
+const FG = "#e6e6e3";
+const MUTED = "#a3a3a3";
+
 // The captures are real crops of the projects, kept as data URIs by scripts/make-og-assets.mjs.
 
 // Fixed layout, in px on the 1200 x 630 card: a column of three frames on the right that runs off the top and
@@ -27,9 +32,9 @@ const FRAME = { x: 748, width: 380, height: 238 };
 const FRAME_TOPS = [-60, 196, 452];
 
 export default async function Image() {
-  const [funnelMedium, funnelExtraBold, geistMono] = await Promise.all([
-    loadGoogleFont("Funnel Display", 500),
-    loadGoogleFont("Funnel Display", 800),
+  const [hanken, unbounded, geistMono] = await Promise.all([
+    loadGoogleFont("Hanken Grotesk", 500),
+    loadGoogleFont("Unbounded", 900),
     loadGoogleFont("Geist Mono", 500),
   ]);
 
@@ -45,9 +50,9 @@ export default async function Image() {
         style={{
           width: "100%",
           height: "100%",
-          background: MASCOT_COLOURS.ground,
-          color: "#e8eeec",
-          fontFamily: "Funnel Display",
+          background: GROUND,
+          color: FG,
+          fontFamily: "Hanken Grotesk",
           display: "flex",
           position: "relative",
           overflow: "hidden",
@@ -63,8 +68,8 @@ export default async function Image() {
               width: FRAME.width,
               height: FRAME.height,
               display: "flex",
-              border: "1px solid rgba(232, 238, 236, 0.2)",
-              background: "#141b1e",
+              border: "1px solid rgba(230, 230, 227, 0.16)",
+              background: "#151515",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
@@ -94,14 +99,17 @@ export default async function Image() {
           <div
             style={{
               display: "flex",
-              fontSize: 104,
-              fontWeight: 800,
-              letterSpacing: "-0.045em",
-              lineHeight: 0.95,
-              color: "#e8eeec",
+              flexDirection: "column",
+              fontFamily: "Unbounded",
+              fontSize: 86,
+              fontWeight: 900,
+              letterSpacing: "-0.03em",
+              lineHeight: 1,
+              color: FG,
             }}
           >
-            Jaineel Khatri
+            <span>Jaineel</span>
+            <span>Khatri</span>
           </div>
 
           <div
@@ -113,7 +121,7 @@ export default async function Image() {
               letterSpacing: "-0.015em",
               whiteSpace: "nowrap",
               lineHeight: 1.2,
-              color: "#9fadab",
+              color: MUTED,
             }}
           >
             Student · Developer · Cybersecurity
@@ -128,7 +136,7 @@ export default async function Image() {
               fontWeight: 500,
               letterSpacing: "0.2em",
               textTransform: "uppercase",
-              color: "#9fadab",
+              color: MUTED,
             }}
           >
             jaineel.dev · Brisbane
@@ -139,8 +147,8 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Funnel Display", data: funnelMedium, weight: 500, style: "normal" },
-        { name: "Funnel Display", data: funnelExtraBold, weight: 800, style: "normal" },
+        { name: "Hanken Grotesk", data: hanken, weight: 500, style: "normal" },
+        { name: "Unbounded", data: unbounded, weight: 900, style: "normal" },
         { name: "Geist Mono", data: geistMono, weight: 500, style: "normal" },
       ],
     },

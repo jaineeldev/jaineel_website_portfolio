@@ -1,17 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
+import { Familjen_Grotesk, Geist_Mono, Hanken_Grotesk, Unbounded } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
+// Headings and the headline.
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
   subsets: ["latin"],
   display: "swap",
 });
 
-const funnelSans = Funnel_Sans({
-  variable: "--font-funnel-sans",
+// Body text.
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Only the standing name in the home hero, only the heaviest cut.
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: "900",
   display: "swap",
 });
 
@@ -23,7 +33,7 @@ const geistMono = Geist_Mono({
 
 const SITE_TITLE = "Jaineel Khatri — Developer & Cybersecurity Student, Brisbane";
 const SITE_DESCRIPTION =
-  "Jaineel Khatri is a developer and cybersecurity student in Brisbane, Australia. Projects include Blimo, a desktop pet for Windows and Mac, and a client workflow app, Velo. Open to entry-level IT roles, including security and fullstack.";
+  "Jaineel Khatri is a developer and cybersecurity student in Brisbane, Australia. Projects include Blimo, a desktop pet for Windows and Mac, and a client workflow app, Velo. Available for part-time software and IT roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jaineel.dev"),
@@ -128,8 +138,8 @@ const websiteJsonLd = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d1214" },
-    { media: "(prefers-color-scheme: light)", color: "#f1f4f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2ef" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -154,7 +164,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${funnelDisplay.variable} ${funnelSans.variable} ${geistMono.variable}`}
+      className={`${familjen.variable} ${hanken.variable} ${unbounded.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>

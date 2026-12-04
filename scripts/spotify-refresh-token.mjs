@@ -5,7 +5,7 @@
 //
 //   node scripts/spotify-refresh-token.mjs
 //
-// Then put the same SPOTIFY_REFRESH_TOKEN value in the host's environment settings (Vercel / Cloudflare).
+// Then put the same SPOTIFY_REFRESH_TOKEN value on the worker: npx wrangler secret put SPOTIFY_REFRESH_TOKEN
 // The token is written straight to .env.local and never printed. You only click "Agree" in your browser.
 
 import { randomBytes } from "node:crypto";
@@ -16,7 +16,8 @@ const ENV_FILE = ".env.local";
 // One of the redirect addresses already registered on the Spotify app. Nothing needs to be listening there:
 // after you agree, the browser lands on a page that doesn't load, and you paste its address back here.
 const REDIRECT_URI = "http://127.0.0.1:3000/api/spotify/callback";
-const SCOPE = "user-read-currently-playing";
+// The current track for "Listening to", the history for "Last listened to" when nothing is playing.
+const SCOPE = "user-read-currently-playing user-read-recently-played";
 
 function readEnv() {
   const text = readFileSync(ENV_FILE, "utf8");
@@ -105,5 +106,10 @@ const now = await fetch("https://api.spotify.com/v1/me/player/currently-playing"
 console.log(
   `Test request: HTTP ${now.status}${now.status === 204 ? " (connected, nothing playing right now)" : now.status === 200 ? " (connected, something is playing)" : " (unexpected)"}`,
 );
+// And the history, for "Last listened to". 200 means the new scope was granted.
+const recent = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=1", {
+  headers: { Authorization: `Bearer ${data.access_token}` },
+});
+console.log(`History request: HTTP ${recent.status}${recent.ok ? " (last listened works)" : " (unexpected)"}`);
 console.log("\nIf the line doesn't show on the site, restart `npm run dev`.");
-console.log("Also copy the new SPOTIFY_REFRESH_TOKEN value into your host's environment settings.");
+console.log("Then put it on the live site: npx wrangler secret put SPOTIFY_REFRESH_TOKEN (paste the value from .env.local).");

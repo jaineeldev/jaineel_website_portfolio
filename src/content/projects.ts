@@ -155,20 +155,21 @@ export const projects: Project[] = [
     summary: "Tells you whether a failed GitHub Actions run was your change, or the flaky test again.",
     tags: ["Electron", "TypeScript", "SQLite"],
     lead: "Your CI failed. Was it your change, or the flaky test again? AfterRed is a free, open-source desktop app that will answer that. Think Sentry, but for CI failures: it compares a failed run with the last one that passed, shows what changed, and recognises failures it’s seen before.",
+    // A real capture: afterred-check's --html report (the repo's README image). The concept mockups stay on /afterred.
     image: {
-      src: "/projects/afterred.webp",
-      width: 1600,
-      height: 1000,
-      alt: "AfterRed concept mockup: a verdict card saying Probably not your change, above a failed run’s job timeline, beside findings about what changed since the last passing run",
-      caption: "A concept mockup with sample data. The desktop app isn’t built yet.",
-      scroll: true,
+      src: "/afterred/report-top-dark.webp",
+      srcLight: "/afterred/report-top-light.webp",
+      width: 1920,
+      height: 1340,
+      alt: "The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots.",
+      caption: "Real output: afterred-check’s web report on Vite’s failed runs, 27 to 30 November 2026. The desktop app isn’t built yet.",
     },
     // The logo, not a capture: there's no desktop app to capture yet.
     thumb: { src: "/work/thumbs/afterred-dark.webp", srcLight: "/work/thumbs/afterred-light.webp" },
     logo: { src: "/afterred/mark-dark.svg", srcLight: "/afterred/mark-light.svg", width: 87, height: 31 },
     facts: [
       ["Status", "afterred-check works; desktop app planned"],
-      ["Built so far", "afterred-check, a command-line tool in TypeScript"],
+      ["Built so far", "afterred-check: finds repeat failures, and explains one failed run"],
       ["First test", "6 in 10 failed runs were a repeat"],
       ["Planned stack", "Electron, React, TypeScript, SQLite"],
       ["Licence", "Apache-2.0, free"],
@@ -209,7 +210,7 @@ export const projects: Project[] = [
         label: "The hard part",
         items: [
           "Recognising the same failure twice. Error text changes between runs (timestamps, IDs, temp paths, even which operating system ran it), so it’s normalised before it’s fingerprinted. That part now works on real logs.",
-          "Choosing the right baseline. The nearest earlier passing run on the same workflow, branch and event, explained, with a manual override for when that guess is wrong.",
+          "Choosing the right baseline. The nearest earlier passing run on the same workflow, branch and event, explained, with a manual override for when that guess is wrong. afterred-check already picks it and lists what changed since; the first real test showed a branch updated from main can drag in hundreds of unrelated commits, so it now says so and treats them as weak clues.",
         ],
       },
       {
@@ -219,7 +220,7 @@ export const projects: Project[] = [
       },
       {
         label: "Where it stands",
-        text: "afterred-check, a command-line tool, works today: point it at any GitHub repo and it lists the failures that keep coming back. The name, logo, interface mockups and roadmap for the desktop app are done, and the app build starts in 2027.",
+        text: "afterred-check, a command-line tool, works today. Point it at any GitHub repo and it lists the failures that keep coming back, or give it one failed run and it says whether the error happened before, which earlier run passed, and what changed since: commits, dependency versions, lockfiles and workflow files. The name, logo, interface mockups and roadmap for the desktop app are done, and the app build starts in 2027.",
       },
     ],
   },

@@ -3,7 +3,8 @@
  * Project names, statuses, stacks and links come from projects.ts, so there is one place to change them.
  * Only claims the code, the live site or the release notes back up:
  *  - Blimo's rows: blimo_app/electron (main.ts denies new windows and navigation; the preload exposes named calls).
- *  - AfterRed's rows and result: afterred/cli (README "How it works", fingerprint.ts) and its CLAUDE.md "Real output".
+ *  - AfterRed's rows and capture: afterred/cli (README "How it works" and "Explain one run", fingerprint.ts, explain.ts)
+ *    and the repo's own README image (assets/afterred-check-report-*.png, real --html output on Vite's logs, 27–30 Nov).
  *  - Velo's and Hawthorne's rows restate their sections in projects.ts.
  *  - The skills and the bartending lines are the résumé's own (scripts/resume/make-v2.mjs).
  */
@@ -63,11 +64,8 @@ export const BLIMO = {
 
 export const AFTERRED = {
   pitch:
-    "Finds the GitHub Actions failures that keep coming back. The command-line check works today. The desktop app isn’t built yet.",
+    "Finds the GitHub Actions failures that keep coming back, and explains a single failed run against the last one that passed. The command-line check works today. The desktop app isn’t built yet.",
   stack: "TypeScript command-line tool",
-  // Real output of afterred-check on vitejs/vite, 30 November 2026 (afterred/CLAUDE.md, "Real output").
-  result: "17 of 30 failed runs failed with an error that also happened on another commit.",
-  resultNote: "Real result for Vite, 30 November 2026",
   underneath: [
     {
       what: "The same error looks different each run",

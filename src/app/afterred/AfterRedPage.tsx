@@ -14,19 +14,24 @@ const GITHUB = "https://github.com/jaineeldev/afterred";
 const STORY_FORM = `${GITHUB}/issues/new?template=ci-failure-story.yml`;
 const CLI = `${GITHUB}/tree/main/cli#readme`;
 
-// Real output from afterred-check on vitejs/vite (30 Nov 2026), with lines shortened to fit.
-const TERMINAL = `$ node src/cli.ts vitejs/vite
+// Real output from afterred-check explaining one failed Vite pull request run (4 Dec 2026), with lines shortened to fit.
+// The list of commits it printed is left out, because it names people.
+const EXPLAIN = `$ node src/cli.ts <link to a failed run>
 
-17 of 30 failed runs (57%) failed with
-an error that also happened on another
-commit.
+Probably not your change
+This error already happened on 4 earlier
+commits, and went away on a re-run once.
 
-KEEPS COMING BACK
+WHAT FAILED
  1  FAIL hmr.spec.ts > acceptExports > …
     Error: Timeout waiting for browser logs
-    seen before · 7 commits · 7 runs
-    last 26 minutes ago · first 3 days ago
-    Build&Test: node-26, windows-latest`;
+    Historical pattern · 4 earlier commits
+    passed on re-run 1× · first seen yesterday
+
+COMPARED WITH
+  Run #33937: the last run of "CI" on this
+  branch (pull_request) that passed before
+  this one, 2 hours earlier.`;
 
 /** A piece of the concept mockup, in a frame. `show` is the widest it's drawn, in px. */
 type Shot = { src: string; width: number; height: number; show: number; alt: string };
@@ -58,7 +63,7 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     title: "Compared with the last green run",
     body: [
       "When a run fails, AfterRed will find the last run that passed on the same workflow, branch and event, and tell you why it picked that one. If the guess is wrong, you change it.",
-      "Then it lines the two up: which job failed, and how much slower it ran this time.",
+      "Then it lines the two up: which job failed, and how much slower it ran this time. Picking that run already works in afterred-check; lining up the jobs and their timings is still to come.",
     ],
     shot: {
       src: "/afterred/compare.webp",
@@ -73,6 +78,7 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     body: [
       "Commits, lockfile and dependency versions, job durations and the runner image, each one a finding with its evidence.",
       "Every finding says how sure it is: Confirmed, Possible factor, Historical pattern or Unknown. No guesses dressed up as answers.",
+      "afterred-check already does this for commits, dependency versions, lockfiles and workflow files. Job durations and the runner image are still to come.",
     ],
     shot: {
       src: "/afterred/findings.webp",
@@ -126,6 +132,9 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
   },
 ];
 
+/** Features whose core already runs in afterred-check (src/explain.ts and fingerprint.ts in the afterred repo). */
+const PARTLY_WORKS = new Set(["Compared with the last green run", "What changed, and how sure", "Seen it before?"]);
+
 const QUESTIONS: [string, string][] = [
   [
     "Is it like Sentry?",
@@ -133,7 +142,7 @@ const QUESTIONS: [string, string][] = [
   ],
   [
     "Can I use it yet?",
-    "Part of it. afterred-check, a small command-line tool, works today: point it at any GitHub repo and it lists the failures that keep coming back. The desktop app's design and roadmap are done, and its public alpha is planned for June 2027. Watch the repo on GitHub to hear when it's out.",
+    "Part of it. afterred-check, a small command-line tool, works today: point it at any GitHub repo and it lists the failures that keep coming back, or give it one failed run and it compares it with the last one that passed. The desktop app's design and roadmap are done, and its public alpha is planned for June 2027. Watch the repo on GitHub to hear when it's out.",
   ],
   [
     "Does it replace GitHub Actions?",
@@ -284,16 +293,52 @@ export default function AfterRedPage() {
               </div>
             </div>
             <figure className="media">
-              <pre className="out">{TERMINAL}</pre>
-              <figcaption>Real output, vitejs/vite, 30 Nov 2026</figcaption>
+              <div className="pin">
+                <Image
+                  className="themed-dark"
+                  src="/afterred/report-top-dark.webp"
+                  width={1920}
+                  height={1340}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots."
+                />
+                <Image
+                  className="themed-light"
+                  src="/afterred/report-top-light.webp"
+                  width={1920}
+                  height={1340}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots."
+                />
+              </div>
+              <figcaption>Real output, its web report, vitejs/vite, 27–30 Nov 2026</figcaption>
+            </figure>
+          </article>
+
+          <article className="feat">
+            <div className="copy">
+              <p className="label">Works today</p>
+              <h2>Ask about one failed run.</h2>
+              <p>
+                Paste the link to a failed run and afterred-check answers first, like probably not your change, then shows why:
+                whether the error happened on earlier commits, which earlier run passed, and what changed since then.
+              </p>
+              <p>
+                It lists the commits in between and any dependency, lockfile or workflow changes, each labelled by how sure it is. If
+                the branch was updated from main in the meantime, it says so, so a long list doesn&apos;t look like evidence.
+              </p>
+            </div>
+            <figure className="media">
+              <pre className="out">{EXPLAIN}</pre>
+              <figcaption>Real output, a vitejs/vite pull request run, 4 Dec 2026</figcaption>
             </figure>
           </article>
 
           {FEATURES.map((feature, i) => (
             <article key={feature.title} className="feat" id={i === 0 ? "features" : undefined}>
               <div className="copy">
-                {/* Fingerprinting already runs in afterred-check; the rest is the desktop app's plan. */}
-                <p className="label">{feature.title === "Seen it before?" ? "Part of it works today" : "In the desktop app, planned"}</p>
+                {/* Fingerprinting, the baseline and "what changed" already run in afterred-check; the rest is the desktop app's plan. */}
+                <p className="label">{PARTLY_WORKS.has(feature.title) ? "Part of it works today" : "In the desktop app, planned"}</p>
                 <h2>{feature.title}</h2>
                 {feature.body.map((line) => (
                   <p key={line}>{line}</p>
@@ -339,7 +384,7 @@ export default function AfterRedPage() {
               <Trust />
             </div>
             <p className="aside">
-              Apart from afterred-check, everything on this page is the plan, not a finished app. It will change as developers tell
+              Apart from what afterred-check does today, everything on this page is the plan, not a finished app. It will change as developers tell
               me what they need. Real CI failure stories decide what gets built first.
             </p>
           </div>

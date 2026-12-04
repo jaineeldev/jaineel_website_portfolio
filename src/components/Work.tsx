@@ -90,13 +90,22 @@ export default function Work({ blimoVersion }: { blimoVersion?: string }) {
                 </Link>
               </div>
             </div>
-            {/* A real result, set as type: there is no desktop app to capture yet. */}
+            {/* A real capture: afterred-check's --html report on Vite's failed runs (27–30 Nov 2026). The desktop app isn't built. */}
             <div className="shot">
-              <div className="result">
-                <Image src="/afterred/mark-dark.svg" alt="AfterRed" width={87} height={31} unoptimized />
-                <b>{AFTERRED.result}</b>
-                <span>{AFTERRED.resultNote}</span>
-              </div>
+              <Image
+                className="themed-dark"
+                src="/afterred/report-top-dark.webp"
+                width={1920}
+                height={1340}
+                alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. Top repeat: a Windows HMR test that timed out on 10 commits and passed on a re-run once."
+              />
+              <Image
+                className="themed-light"
+                src="/afterred/report-top-light.webp"
+                width={1920}
+                height={1340}
+                alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. Top repeat: a Windows HMR test that timed out on 10 commits and passed on a re-run once."
+              />
             </div>
           </div>
           <Rows rows={AFTERRED.underneath} />

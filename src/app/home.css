@@ -233,14 +233,18 @@
 @keyframes pad-press { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .hero .now .nl { white-space: nowrap; }
 .hero .now .nt {
+  display: flex;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   text-transform: none;
   letter-spacing: 0;
   font-size: calc(12.5 * var(--x));
 }
+/* What's playing gives way to an ellipsis; "· 3 days ago" after it never does. */
+.hero .now .nt .nw { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hero .now .nt .when { flex: none; }
+/* On a phone there's only room for one of them, and the name says more. */
+@media (max-width: 480px) { .hero .now .nt .when { display: none; } }
 .hero .now .nt b { font-weight: 500; color: var(--color-fg); }
 .hero .now .nt i { font-style: normal; margin: 0 calc(7 * var(--x)); }
 .hero .eq { display: inline-flex; align-items: flex-end; gap: max(1.5px, calc(2 * var(--x))); height: calc(11 * var(--x)); }
@@ -255,6 +259,11 @@
 .hero .eq i:nth-child(2) { animation-duration: 0.9s; animation-delay: -0.35s; }
 .hero .eq i:nth-child(3) { animation-duration: 1.3s; animation-delay: -0.7s; }
 @keyframes eq-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+/* "Last listened to": the equaliser stops and dims, the same way the controller does for "Last played". */
+.hero .eq.off { color: var(--color-border-strong); }
+.hero .eq.off i { animation: none; transform: scaleY(0.45); }
+.hero .eq.off i:nth-child(2) { transform: scaleY(0.8); }
+.hero .eq.off i:nth-child(3) { transform: scaleY(0.6); }
 
 /* The project being built */
 .hero .feature { border-top: 1px solid var(--color-border-strong); padding-top: calc(16 * var(--u)); }

@@ -171,6 +171,9 @@
   gap: calc(14 * var(--u)) clamp(24px, 3.4vw, calc(60 * var(--u)));
 }
 .hero .band { align-content: center; align-items: start; border-top: 1px solid var(--color-border); }
+/* The rule between headline and introduction fades in with the copy, so the opening shows only the name. */
+.hero .band { animation: hero-rule 0.9s var(--ease-fluid) both; animation-delay: calc(500ms + var(--pre, 0s)); }
+@keyframes hero-rule { from { border-top-color: transparent; } }
 .hero .band .who {
   text-wrap: pretty;
   font-size: calc(17.5 * var(--S));
@@ -221,7 +224,13 @@
   min-width: 0;
   animation: hero-settle 0.7s var(--ease-fluid) both;
 }
-.hero .now .gl { display: block; width: calc(10 * var(--x)); height: 0; border-top: 1px solid var(--color-border-strong); }
+/* The Steam row's controller: dimmed and still for "Last played", full colour with the face buttons taking turns while
+   a game is running. Reduced motion stills the buttons (globals.css). */
+.hero .pad { display: block; width: calc(17 * var(--x)); height: auto; color: var(--color-border-strong); transition: color 400ms var(--ease-fluid); }
+.hero .pad.on { color: var(--color-fg); }
+.hero .pad.on .b1, .hero .pad.on .b2 { animation: pad-press 1.6s ease-in-out infinite; }
+.hero .pad.on .b2 { animation-delay: -0.8s; }
+@keyframes pad-press { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .hero .now .nl { white-space: nowrap; }
 .hero .now .nt {
   min-width: 0;
@@ -518,3 +527,8 @@ section[id], article[id] { scroll-margin-top: 72px; }
   .lower .rows li { grid-template-columns: minmax(0, 1fr); }
   .hbar nav a.narrow { display: none; }
 }
+
+/* GitHub Sponsors: a button with an outline heart in the contact row, and a short line saying why. */
+.lower .btn.sponsor svg { flex: none; transition: transform 300ms var(--ease-fluid); }
+.lower .btn.sponsor:hover svg { transform: scale(1.15); }
+.lower .sponsor-note { margin-top: -8px; color: var(--color-fg-muted); font-size: 14px; max-width: 60ch; }

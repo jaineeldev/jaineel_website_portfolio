@@ -17,7 +17,7 @@ const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
 export default function Hero() {
   return (
     <section className="hero has-preloader" id="top" aria-label="Introduction">
-      <div className="padx hero-top">
+      <div className="padx hero-top fade" style={{ "--d": "0ms" } as React.CSSProperties}>
         <span className="clk">
           <Clock />
         </span>
@@ -30,6 +30,9 @@ export default function Hero() {
           </a>
           <a className="ul" href={RESUME} {...EXTERNAL}>
             Résumé <span className="arr">↗</span>
+          </a>
+          <a className="ul" href="https://github.com/sponsors/jaineeldev" {...EXTERNAL}>
+            Sponsor <span className="arr">↗</span>
           </a>
         </nav>
         <ThemeToggle />

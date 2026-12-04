@@ -9,7 +9,7 @@ type Answer = { isPlaying: true; title: string; artist: string } | { isPlaying: 
  * presence grid (see home.css), and the row is always there, so nothing moves when a track starts or stops.
  */
 export default function NowPlaying() {
-  const answer = usePolledJson<Answer>("/api/spotify/now-playing");
+  const answer = usePolledJson<Answer>("/api/spotify/now-playing", 60_000);
   const playing = answer && answer.isPlaying ? answer : null;
 
   return (

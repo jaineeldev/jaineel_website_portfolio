@@ -7,8 +7,8 @@ export const revalidate = 0;
 const TOKEN_ENDPOINT = "https://accounts.spotify.com/api/token";
 const NOW_PLAYING_ENDPOINT = "https://api.spotify.com/v1/me/player/currently-playing";
 
-/** Every visitor's tab polls every 30s; one answer is shared for this long, so traffic doesn't multiply Spotify calls. */
-const RESULT_TTL_MS = 15_000;
+/** Every visitor's tab polls once a minute; one answer is shared for 30s, so traffic doesn't multiply Spotify calls. */
+const RESULT_TTL_MS = 30_000;
 /** Refresh the access token this long before Spotify says it expires. */
 const TOKEN_MARGIN_MS = 60_000;
 

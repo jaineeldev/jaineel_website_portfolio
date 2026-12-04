@@ -6,6 +6,7 @@ const EMAIL = "jaineelk.dev@gmail.com";
 // The software-focused résumé (built by scripts/resume/make-v2.mjs). The security-focused one is
 // /resume/Jaineel_Khatri_Resume_Security.pdf.
 const RESUME = "/resume/Jaineel_Khatri_Resume.pdf";
+const SPONSOR = "https://github.com/sponsors/jaineeldev";
 
 /** The closing section: the line, the address with a copy button, then the résumé and profile links. */
 export default function ContactEnd() {
@@ -50,7 +51,20 @@ export default function ContactEnd() {
         <a className="btn" href="https://linkedin.com/in/jaineel-khatri" target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
+        <a className="btn sponsor" href={SPONSOR} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden viewBox="0 0 16 16" width="15" height="15">
+            <path
+              d="M8 14s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 5.5 2.2C13.5 10.6 8 14 8 14Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Sponsor
+        </a>
       </div>
+      <p className="sponsor-note">Blimo and AfterRed are free and open source. Sponsoring on GitHub keeps them going.</p>
       <div className="colophon">
         <span>Jaineel Khatri, Brisbane</span>
         <a href="#top">Back to the top</a>

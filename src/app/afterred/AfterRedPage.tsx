@@ -1,14 +1,15 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import ProductBar from "@/components/ProductBar";
+import StatusBadge from "@/components/StatusBadge";
 import ThemeToggle from "@/components/ThemeToggle";
+import { rise } from "@/lib/rise";
 
-// Built on the same pieces as the Blimo page, so the two product pages feel like one site.
+// The marketing page for AfterRed (product.css). The desktop app isn't out, so the page's job is to get people to try
+// the part that works (afterred-check), watch the repo and share a CI failure. The promise and those buttons first,
+// the mockup, proof from real runs, the working tool with its real output, then the planned app, feature by feature.
 // afterred-check works today; everything about the desktop app is still the plan. Keep the two apart as the code lands.
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const GITHUB = "https://github.com/jaineeldev/afterred";
 const STORY_FORM = `${GITHUB}/issues/new?template=ci-failure-story.yml`;
 const CLI = `${GITHUB}/tree/main/cli#readme`;
@@ -26,34 +27,6 @@ KEEPS COMING BACK
     seen before · 7 commits · 7 runs
     last 26 minutes ago · first 3 days ago
     Build&Test: node-26, windows-latest`;
-const NAME = "AfterRed";
-
-const HIDDEN = { opacity: 0, y: 14, filter: "blur(4px)" };
-const SHOWN = { opacity: 1, y: 0, filter: "blur(0px)" };
-
-const opening = (delay: number) => ({
-  initial: HIDDEN,
-  animate: SHOWN,
-  transition: { duration: 0.9, ease: EASE, delay },
-});
-const onScroll = (delay = 0) => ({
-  initial: HIDDEN,
-  whileInView: SHOWN,
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.7, ease: EASE, delay },
-});
-
-const PRIMARY =
-  "group inline-flex items-center gap-3 border border-transparent bg-fg px-6 py-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-bg transition duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/30 hover:brightness-110";
-const SECONDARY =
-  "inline-flex items-center gap-3 border border-border px-6 py-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-fg-muted transition-colors duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--cta-hover-bg)] hover:text-fg";
-const SECTION = "px-7 py-16 sm:px-10 sm:py-20 md:px-14 md:py-28";
-const COLUMN = "mx-auto w-full max-w-[93.75rem]";
-const PAGE_SCALE = "html{font-size:clamp(16px,0.8333vw,22px)}";
-const TITLE = "font-display font-extrabold leading-[0.95] tracking-[-0.035em] text-fg";
-const TITLE_SIZE = { fontSize: "clamp(1.75rem, 4vw, 3.75rem)" };
-const BODY = "text-[0.96875rem] leading-[1.55] text-fg-muted sm:text-[1.0625rem] sm:leading-[1.5]";
-const CAPTION = "mt-3 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-fg-dim";
 
 /** A piece of the concept mockup, in a frame. `show` is the widest it's drawn, in px. */
 type Shot = { src: string; width: number; height: number; show: number; alt: string };
@@ -190,262 +163,203 @@ function Mark({ className = "" }: { className?: string }) {
   );
 }
 
-function ArrowRight({ className = "" }: { className?: string }) {
+/** A piece of the concept mockup in a hairline frame, never wider than `show`, and labelled as a mockup. */
+function Frame({ shot, priority = false, className = "" }: { shot: Shot; priority?: boolean; className?: string }) {
   return (
-    <svg
-      className={className}
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      strokeLinecap="square"
-      aria-hidden
-    >
-      <path d="M2.5 7h9" />
-      <path d="M7.5 3l4 4-4 4" />
-    </svg>
-  );
-}
-
-function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
-  return (
-    <figure className="mx-auto w-full" style={{ maxWidth: `${shot.show / 16}rem` }}>
-      <div className="overflow-hidden border border-border bg-raise">
+    <figure className={`media ${className}`} style={{ maxWidth: shot.show, marginInline: "auto" }}>
+      <div className="pin">
         <Image
           src={shot.src}
           alt={shot.alt}
           width={shot.width}
           height={shot.height}
-          sizes={`(min-width: 768px) ${shot.show}px, 100vw`}
+          sizes={`(min-width: 820px) ${Math.min(shot.show, 1120)}px, 100vw`}
           priority={priority}
-          className="block h-auto w-full"
         />
       </div>
-      <figcaption className={CAPTION}>Concept mockup, sample data</figcaption>
+      <figcaption>Concept mockup, sample data</figcaption>
     </figure>
   );
 }
 
-function Actions({ centred = false }: { centred?: boolean }) {
+function Actions() {
   return (
-    <div className={`flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 ${centred ? "md:justify-center" : ""}`}>
-      <a href={CLI} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
-        <span>Try afterred-check</span>
-        <ArrowRight className="transition-transform duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+    <div className="ctas">
+      <a href={CLI} target="_blank" rel="noopener noreferrer" className="btn main">
+        Try afterred-check{" "}
+        <span className="arw-u" aria-hidden>
+          ↗
+        </span>
       </a>
-      <a href={STORY_FORM} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-        <span>Share a CI failure</span>
+      <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn">
+        Watch on GitHub{" "}
+        <span className="arw-u" aria-hidden>
+          ↗
+        </span>
       </a>
     </div>
   );
 }
 
-function Details() {
+function Trust() {
   return (
-    <p className="mt-6 font-mono text-[0.65625rem] uppercase tracking-[0.22em] text-fg-dim">
-      afterred-check works today · Desktop alpha planned for June 2027 · Free and open source
+    <p className="trust">
+      <span>afterred-check works today</span>
+      <span>Desktop alpha planned for June 2027</span>
+      <span>Free and open source</span>
     </p>
   );
 }
 
+// Each one is said on this page: the test runs in "Already working", the access and the price in the questions.
+const PROOF: [string, string][] = [
+  ["6 in 10", "Failed runs where the error had already happened on another commit"],
+  ["8", "Big open-source repos tested, including Vite, Next.js and Prisma"],
+  ["Read-only", "The only GitHub access it will ask for"],
+  ["Free", "Open source, no paid tier planned"],
+];
+
 export default function AfterRedPage() {
-  const letterDelay = (i: number) => 0.2 + i * 0.04;
-  const markDelay = letterDelay(NAME.length) + 0.15;
-
   return (
-    <main className="relative flex min-h-svh flex-col overflow-x-clip bg-bg">
-      <style>{PAGE_SCALE}</style>
-      <motion.header {...opening(0.05)} className="px-7 pt-6 sm:px-10 sm:pt-8 md:px-14 md:pt-10">
-        <div className={`${COLUMN} flex items-center justify-between`}>
-          <Link
-            href="/"
-            className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-fg transition-colors duration-300 hover:text-accent"
-            aria-label="Back to jaineel.dev"
-          >
-            JK.
-          </Link>
-          <div className="flex items-center gap-7 sm:gap-8">
-            <Link
-              href="/#work"
-              className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-muted transition-colors duration-300 hover:text-accent"
-            >
-              Work
-            </Link>
-            <ThemeToggle />
-          </div>
-        </div>
-      </motion.header>
+    <div className="prod">
+      <ProductBar
+        name="AfterRed"
+        mark={<Mark />}
+        links={[
+          { href: "#works-today", label: "Works today" },
+          { href: "#features", label: "The app" },
+          { href: "#questions", label: "Questions" },
+        ]}
+        cta={{ href: CLI, label: "Try it", external: true }}
+      />
 
-      <section className="px-7 pb-16 pt-20 sm:px-10 sm:pb-20 sm:pt-24 md:px-14 md:pb-28 md:pt-28">
-        <div className={`${COLUMN} md:text-center`}>
-          {/* The name arrives a letter at a time, like Blimo's, and the mark lands last as its full stop. */}
-          <div className="flex items-end gap-[0.12em] md:justify-center" style={{ fontSize: "clamp(2.75rem, 10vw, 9.5rem)" }}>
-            <h1 aria-label={NAME} className="font-display font-extrabold leading-[0.9] tracking-[-0.045em] text-fg">
-              {NAME.split("").map((letter, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden
-                  className="inline-block"
-                  initial={{ opacity: 0, y: "0.25em", filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.7, ease: EASE, delay: letterDelay(i) }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </h1>
-            <motion.div
-              className="mb-[0.14em] shrink-0 text-fg"
-              initial={{ opacity: 0, scale: 0.4, filter: "blur(4px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              transition={{ duration: 0.8, ease: EASE, delay: markDelay }}
-            >
-              <Mark className="h-[0.36em] w-auto" />
-            </motion.div>
-          </div>
-
-          <motion.p
-            {...opening(markDelay + 0.1)}
-            className="mt-6 max-w-[42ch] font-display text-[1.05rem] font-medium leading-[1.18] tracking-[-0.018em] text-fg-muted sm:mt-8 sm:max-w-[36ch] md:mx-auto md:text-balance sm:text-[clamp(1.25rem,2.6vw,2rem)]"
-          >
-            Your CI failed. Was it your change, or the flaky test again?
-          </motion.p>
-          <motion.p {...opening(markDelay + 0.18)} className={`mt-5 max-w-[46ch] md:mx-auto md:text-balance ${BODY}`}>
+      <main id="top">
+        <section className="wrap intro" aria-labelledby="ar-h">
+          <p className="tag rise" style={rise(0)}>
+            <StatusBadge status="In development · afterred-check works today" />
+          </p>
+          <h1 id="ar-h" className="rise" style={rise(1)}>
+            Was it your change, or the flaky test again?
+          </h1>
+          <p className="sub rise" style={rise(2)}>
             Think Sentry, but for CI failures. AfterRed will compare the failed run with the last one that passed, show what changed,
             and recognise failures it&apos;s seen before, so you get an answer instead of a wall of logs.
-          </motion.p>
-
-          <motion.div {...opening(markDelay + 0.25)} className="mt-12 sm:mt-16">
-            <Actions centred />
-            <Details />
-            <p className={`mt-4 max-w-[46ch] md:mx-auto ${BODY}`}>
-              The desktop app isn&apos;t built yet, but its first piece works: afterred-check lists the failures in any repo that keep
-              coming back.
-            </p>
-          </motion.div>
-
-          <motion.div {...opening(markDelay + 0.4)} className="mt-16 sm:mt-24">
-            <Frame shot={HERO_SHOT} priority />
-          </motion.div>
-        </div>
-      </section>
-
-      <section className={SECTION}>
-        <div className={`grid ${COLUMN} grid-cols-1 items-center gap-y-10 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-x-16`}>
-          <div>
-            <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
-              Already working: afterred-check
-            </motion.h2>
-            <motion.p {...onScroll(0.07)} className={`mt-6 max-w-[48ch] ${BODY}`}>
-              The first piece of AfterRed runs today. Point it at any GitHub repo and it reads the recent failed runs, matches the
-              ones that are the same problem, and lists the failures that keep coming back.
-            </motion.p>
-            <motion.p {...onScroll(0.14)} className={`mt-6 max-w-[48ch] ${BODY}`}>
-              I tested it on 8 big open-source projects, including Vite, Next.js and Prisma. In about 6 out of 10 failed runs, the
-              error had already happened on a different commit.
-            </motion.p>
-            <motion.div {...onScroll(0.21)} className="mt-8">
-              <a href={CLI} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-                <span>Try it on your repo</span>
-              </a>
-            </motion.div>
+          </p>
+          <div className="get rise" style={rise(3)}>
+            <Actions />
+            <Trust />
           </div>
-          <motion.figure {...onScroll(0.14)} className="min-w-0">
-            <pre className="overflow-x-auto border border-border bg-raise p-5 font-mono text-[0.75rem] leading-[1.7] text-fg-muted sm:p-7 sm:text-[0.8125rem]">
-              {TERMINAL}
-            </pre>
-            <figcaption className={CAPTION}>Real output, vitejs/vite, 30 Nov 2026</figcaption>
-          </motion.figure>
-        </div>
-      </section>
+          <Frame shot={HERO_SHOT} priority className="show rise" />
 
-      {FEATURES.map((feature, i) => {
-        const flip = i % 2 === 1;
-        return (
-          <section key={feature.title} className={SECTION}>
-            <div
-              className={`grid ${COLUMN} grid-cols-1 items-center gap-y-10 md:gap-x-16 ${
-                flip ? "md:grid-cols-[1fr_minmax(0,26rem)]" : "md:grid-cols-[minmax(0,26rem)_1fr]"
-              }`}
-            >
-              <div className={flip ? "md:order-2" : undefined}>
-                <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
-                  {feature.title}
-                </motion.h2>
-                {feature.body.map((line, j) => (
-                  <motion.p key={line} {...onScroll(0.07 * (j + 1))} className={`mt-6 max-w-[48ch] ${BODY}`}>
-                    {line}
-                  </motion.p>
+          <div className="proof rise" style={rise(5)}>
+            {PROOF.map(([big, label]) => (
+              <div key={label}>
+                <b>{big}</b>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap feats" aria-label="What AfterRed does">
+          <article className="feat" id="works-today">
+            <div className="copy">
+              <p className="label">Works today</p>
+              <h2>afterred-check finds the failures that keep coming back.</h2>
+              <p>
+                The first piece of AfterRed runs today. Point it at any GitHub repo and it reads the recent failed runs, matches the
+                ones that are the same problem, and lists the failures that keep coming back.
+              </p>
+              <p>
+                I tested it on 8 big open-source projects, including Vite, Next.js and Prisma. In about 6 out of 10 failed runs, the
+                error had already happened on a different commit.
+              </p>
+              <div className="ctas">
+                <a href={CLI} target="_blank" rel="noopener noreferrer" className="btn main">
+                  Try it on your repo{" "}
+                  <span className="arw-u" aria-hidden>
+                    ↗
+                  </span>
+                </a>
+              </div>
+            </div>
+            <figure className="media">
+              <pre className="out">{TERMINAL}</pre>
+              <figcaption>Real output, vitejs/vite, 30 Nov 2026</figcaption>
+            </figure>
+          </article>
+
+          {FEATURES.map((feature, i) => (
+            <article key={feature.title} className="feat" id={i === 0 ? "features" : undefined}>
+              <div className="copy">
+                {/* Fingerprinting already runs in afterred-check; the rest is the desktop app's plan. */}
+                <p className="label">{feature.title === "Seen it before?" ? "Part of it works today" : "In the desktop app, planned"}</p>
+                <h2>{feature.title}</h2>
+                {feature.body.map((line) => (
+                  <p key={line}>{line}</p>
                 ))}
               </div>
-              <motion.div {...onScroll(0.14)} className={flip ? "md:order-1" : undefined}>
-                <Frame shot={feature.shot} />
-              </motion.div>
+              <Frame shot={feature.shot} />
+            </article>
+          ))}
+        </section>
+
+        <section className="wrap" id="questions" aria-labelledby="ar-q">
+          <div className="faq">
+            <h2 id="ar-q">Questions</h2>
+            <dl>
+              {QUESTIONS.map(([question, answer]) => (
+                <div key={question}>
+                  <dt>{question}</dt>
+                  <dd>{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="close" aria-labelledby="ar-end">
+          <div className="wrap">
+            <h2 id="ar-end">Built in public, from the first line.</h2>
+            <div className="get">
+              <div className="ctas">
+                <a href={CLI} target="_blank" rel="noopener noreferrer" className="btn main">
+                  Try afterred-check{" "}
+                  <span className="arw-u" aria-hidden>
+                    ↗
+                  </span>
+                </a>
+                <a href={STORY_FORM} target="_blank" rel="noopener noreferrer" className="btn">
+                  Share a CI failure{" "}
+                  <span className="arw-u" aria-hidden>
+                    ↗
+                  </span>
+                </a>
+              </div>
+              <Trust />
             </div>
-          </section>
-        );
-      })}
+            <p className="aside">
+              Apart from afterred-check, everything on this page is the plan, not a finished app. It will change as developers tell
+              me what they need. Real CI failure stories decide what gets built first.
+            </p>
+          </div>
+        </section>
+      </main>
 
-      <section className={SECTION}>
-        <div className={COLUMN}>
-          <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
-            Questions
-          </motion.h2>
-          <dl className="mt-10 grid grid-cols-1 gap-9 sm:mt-14 sm:gap-10 md:grid-cols-2 md:gap-x-16 xl:grid-cols-3">
-            {QUESTIONS.map(([question, answer], i) => (
-              <motion.div key={question} {...onScroll(0.05 * i)}>
-                <dt className="font-display text-[clamp(1.125rem,1.7vw,1.4rem)] font-semibold leading-[1.2] tracking-[-0.015em] text-fg">
-                  {question}
-                </dt>
-                <dd className={`mt-3 ${BODY}`}>{answer}</dd>
-              </motion.div>
-            ))}
-          </dl>
+      <footer className="wrap">
+        <div className="pfoot">
+          <span>
+            Made by <Link href="/">Jaineel Khatri</Link>
+          </span>
+          <nav aria-label="More about AfterRed">
+            <Link href="/work/afterred">How it&apos;s going</Link>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <ThemeToggle />
+          </nav>
         </div>
-      </section>
-
-      <section className="relative px-7 pb-10 pt-16 sm:px-10 sm:pb-12 sm:pt-20 md:px-14 md:pb-14 md:pt-28">
-        <div className={`${COLUMN} md:text-center`}>
-          <motion.h2
-            initial={{ opacity: 0, y: 80, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.9, ease: EASE }}
-            className="font-display font-extrabold leading-[0.98] tracking-[-0.035em] text-fg"
-            style={{ fontSize: "clamp(2rem, 5vw, 4.5rem)" }}
-          >
-            Built in public, from the first line.
-          </motion.h2>
-          <motion.div {...onScroll(0.3)} className="mt-10 sm:mt-12">
-            <Actions centred />
-            <Details />
-          </motion.div>
-          <motion.p {...onScroll(0.4)} className={`mt-10 max-w-[52ch] md:mx-auto md:text-balance ${BODY}`}>
-            Apart from afterred-check, everything on this page is the plan, not a finished app. It will change as developers tell
-            me what they need.
-          </motion.p>
-
-          <motion.div
-            {...onScroll(0.45)}
-            className="mt-20 flex flex-col gap-4 sm:mt-28 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <Link
-              href="/"
-              className="group inline-flex items-baseline gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-fg-muted transition-colors duration-300 hover:text-accent"
-            >
-              <span>Back to jaineel.dev</span>
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-            <span className="font-mono text-[0.65625rem] uppercase tracking-[0.22em] text-fg-dim">
-              © {new Date().getFullYear()} Jaineel Khatri
-            </span>
-          </motion.div>
-        </div>
-      </section>
-    </main>
+      </footer>
+    </div>
   );
 }

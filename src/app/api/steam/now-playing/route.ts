@@ -7,8 +7,8 @@ export const revalidate = 0;
 const SUMMARY_ENDPOINT = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/";
 const OWNED_ENDPOINT = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/";
 
-/** Every visitor's tab polls every 30s; one answer is shared for this long, so traffic doesn't multiply Steam calls. */
-const RESULT_TTL_MS = 30_000;
+/** Every visitor's tab polls every 2 minutes; one answer is shared for a minute, so traffic doesn't multiply Steam calls. */
+const RESULT_TTL_MS = 60_000;
 
 type Player = { gameextrainfo?: string; gameid?: string };
 type SummaryResponse = { response?: { players?: Player[] } };

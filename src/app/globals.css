@@ -146,50 +146,55 @@ body {
 }
 
 /* The home page waits for the preloader to clear; every other page, and repeat visits, don't. */
-.has-preloader { --pre: 1s; }
+/* The hero starts rising as the two halves part. */
+.has-preloader { --pre: 1.05s; }
 .jk-skip-preload .has-preloader { --pre: 0s; }
 
-/* ─── Preloader: "JK." and a line that fills, once per session, home page only. Pure CSS, so it clears itself
-   even without JavaScript. The inline script in <head> adds .jk-skip-preload for repeat visits and for
-   anyone who prefers reduced motion. ─── */
-@keyframes jk-preloader-fill { to { transform: scaleX(1); } }
-@keyframes jk-preloader-out { to { opacity: 0; visibility: hidden; } }
+/* ─── Preloader, once per session, home page only (Preloader.tsx). Initials: a huge J and K stand up the screen in
+   the name's typeface, the same way the name stands in the hero, then the two halves part, one up and one down, and
+   the hero is underneath (it is already loaded there). About 1.7s in all; the hero starts rising at 1.05s.
+   The letters draw in on the fluid curve. The halves use --ease-part, an ease-in-out: a curtain has to start slowly
+   and leave quickly, which the fluid curve (fast start) can't do. It exists for this and nothing else.
+   Pure CSS, so it clears itself even without JavaScript. The inline script in <head> adds .jk-skip-preload for
+   repeat visits, other pages and anyone who prefers reduced motion. ─── */
+:root { --ease-part: cubic-bezier(0.76, 0, 0.24, 1); }
+
+@keyframes jk-letter { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes jk-up { to { transform: translateY(-101%); } }
+@keyframes jk-down { to { transform: translateY(101%); } }
+@keyframes jk-gone { to { visibility: hidden; } }
 
 .jk-preloader {
   position: fixed;
   inset: 0;
   z-index: 100;
+  pointer-events: none;
+  animation: jk-gone 0s linear 1.75s forwards;
+}
+.jk-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--color-bg);
-  animation: jk-preloader-out 0.45s var(--ease-fluid) 0.95s forwards;
-}
-.jk-preloader__inner { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-.jk-preloader__mark {
-  font-family: var(--font-mono);
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--color-fg);
-}
-.jk-preloader__rail {
-  position: relative;
-  display: block;
-  width: 200px;
-  height: 1px;
   overflow: hidden;
-  background: var(--color-fg-faint);
+  background: var(--color-bg);
 }
-.jk-preloader__fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-fg);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: jk-preloader-fill 0.8s var(--ease-fluid) 0.1s forwards;
+.jk-half:first-child { left: 0; justify-content: flex-end; padding-right: 0.8vw; animation: jk-up 0.75s var(--ease-part) 0.95s forwards; }
+.jk-half:last-child { right: 0; justify-content: flex-start; padding-left: 0.8vw; animation: jk-down 0.75s var(--ease-part) 0.95s forwards; }
+.jk-letter {
+  font-family: var(--font-name);
+  font-weight: 900;
+  font-size: min(54vw, 70svh); /* the width limit only bites on phones; each letter stays inside its half */
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--color-fg);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  animation: jk-letter 0.8s var(--ease-fluid) both;
 }
+.jk-half:last-child .jk-letter { animation-delay: 0.12s; }
 .jk-skip-preload .jk-preloader { display: none; }
 
 /* ─── Theme switch: "Dark Light", the current word underlined in the accent ─── */

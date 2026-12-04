@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { cachedText } from "@/lib/cached-text";
 import BlimoPage from "./BlimoPage";
+import "@/app/home.css";
+import "@/app/product.css";
 
 export const metadata: Metadata = {
   title: "Blimo",

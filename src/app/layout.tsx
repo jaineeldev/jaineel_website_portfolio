@@ -123,6 +123,7 @@ const personJsonLd = {
     "https://github.com/jaineeldev",
     "https://linkedin.com/in/jaineel-khatri",
     "https://ko-fi.com/jaineeldev",
+    "https://github.com/sponsors/jaineeldev",
   ],
 };
 

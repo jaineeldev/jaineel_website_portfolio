@@ -2,49 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Buddy from "@/components/Buddy";
+import ProductBar from "@/components/ProductBar";
+import StatusBadge from "@/components/StatusBadge";
 import ThemeToggle from "@/components/ThemeToggle";
+import { rise } from "@/lib/rise";
 import type { Release } from "./page";
+
+// The marketing page for Blimo (product.css): its job is to get people to download it. The promise and the download
+// first, the real app straight after, a few facts as proof, each feature as a big row of real recording, the questions
+// people ask before installing, then the download again.
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const PAGE_URL = "https://jaineel.dev/blimo";
 const GITHUB = "https://github.com/jaineeldev/blimo_app";
-const NAME = "Blimo";
-
-const HIDDEN = { opacity: 0, y: 14, filter: "blur(4px)" };
-const SHOWN = { opacity: 1, y: 0, filter: "blur(0px)" };
-
-// The page opens in sequence as it loads; everything further down materialises as it scrolls into view.
-const opening = (ready: boolean, delay: number) => ({
-  initial: HIDDEN,
-  animate: ready ? SHOWN : HIDDEN,
-  transition: { duration: 0.9, ease: EASE, delay: ready ? delay : 0 },
-});
-const onScroll = (delay = 0) => ({
-  initial: HIDDEN,
-  whileInView: SHOWN,
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.7, ease: EASE, delay },
-});
-
-// No display value here: each use sets its own, so the phone and desktop buttons can swap cleanly.
-const PRIMARY =
-  "group items-center gap-3 border border-transparent bg-fg px-6 py-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-bg transition duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/30 hover:brightness-110";
-// The outlined button, again with no display value (the other platform's download hides on a phone).
-const OUTLINE =
-  "items-center gap-3 border border-border px-6 py-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-fg-muted transition-colors duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--cta-hover-bg)] hover:text-fg";
-const SECONDARY = `inline-flex ${OUTLINE}`;
-const SECTION = "px-7 py-16 sm:px-10 sm:py-20 md:px-14 md:py-28";
-// One column for every section, centred, so the page sits in the middle of a wide screen and every
-// section starts on the same edge.
-const COLUMN = "mx-auto w-full max-w-[93.75rem]";
-// Up to 1920 px wide the page is its usual size; past that everything sized in rem (text, spacing,
-// the column, the clips) grows with the screen, so a big monitor gets a bigger page, not an emptier one.
-const PAGE_SCALE = "html{font-size:clamp(16px,0.8333vw,22px)}";
-const TITLE = "font-display font-extrabold leading-[0.95] tracking-[-0.035em] text-fg";
-const TITLE_SIZE = { fontSize: "clamp(1.75rem, 4vw, 3.75rem)" };
-const BODY = "text-[0.96875rem] leading-[1.55] text-fg-muted sm:text-[1.0625rem] sm:leading-[1.5]";
 
 /**
  * A looping clip of the real app, recorded at twice the size it's shown (sharp on high-DPI screens),
@@ -64,9 +36,10 @@ const HERO_CLIP: Clip = {
   alt: "Nine different buddies breathing and blinking, with Sora in the middle. Sora falls in love, then the others take turns to wink, tilt their heads, get dizzy and look confused.",
 };
 
-const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
+const FEATURES: { title: string; headline: string; body: string[]; clip: Clip }[] = [
   {
     title: "Moods",
+    headline: "A mood for everything.",
     body: [
       "It has twenty-one moods, from happy and sleepy to shy, proud and dizzy, and it slides from one to the next.",
       "Leave your computer for two minutes and it gets bored. Leave it for five and it dozes off. It wakes up when you come back.",
@@ -75,6 +48,7 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
   },
   {
     title: "Play",
+    headline: "Pick it up, shake it, give it a belly rub.",
     body: [
       "Press on it and it squishes. Pick it up and it swings along behind your cursor. Shake it and it gets dizzy.",
       "Stroke your cursor back and forth over it for a belly rub and it melts. Now and then it has something to say.",
@@ -83,13 +57,14 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
       file: "reactions",
       width: 480,
       height: 340,
-      show: 840,
+      show: 640,
       start: 5,
       alt: "A cursor pets Sora, gives it a belly rub until it falls in love, picks it up so it swings along behind, then shakes it until it's dizzy.",
     },
   },
   {
     title: "Music",
+    headline: "It bops along to your music.",
     body: [
       "When music plays, it bops along with little notes floating up. Turn on bop to the beat and it listens for the tempo, so every bop lands in time.",
       "Turn on show what's playing and hovering over it shows the song. Spotify, your browser and most players all count.",
@@ -98,13 +73,14 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
       file: "music",
       width: 440,
       height: 360,
-      show: 780,
+      show: 600,
       start: 5.5,
       alt: "A little now-playing card switches to playing. Sora smiles, says Ooh, I like this one, and bops along with gold music notes floating up. The cursor hovers over it and two pills appear underneath: the computer's stats, and the song, Veridis Quo by Daft Punk.",
     },
   },
   {
     title: "Movie night",
+    headline: "Popcorn out when a video plays.",
     body: [
       "When a video plays, it grabs a bucket of popcorn and watches with you, gasping at the good bits.",
       "When a game or video goes full screen, it steps out of the way until you're done.",
@@ -114,13 +90,14 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
       file: "watching",
       width: 440,
       height: 300,
-      show: 780,
+      show: 600,
       start: 3,
       alt: "Sora watches a night sky in a video window, eating from a striped bucket of popcorn. A shooting star crosses the screen and Sora gasps, Ooh, what happens next?",
     },
   },
   {
     title: "Your PC",
+    headline: "It feels how hard your computer is working.",
     body: [
       "Hover over it to see how hard your computer is working: the processor, the memory and, on Windows, the graphics card.",
       "When your computer works flat out for a while it gets stressed, and when the memory is nearly full it feels stuffed. It relaxes when things calm down.",
@@ -129,13 +106,14 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
       file: "stats",
       width: 440,
       height: 330,
-      show: 780,
+      show: 600,
       start: 6,
       alt: "The cursor hovers over Sora and a pill underneath shows CPU, RAM and GPU. The CPU jumps to 97% and Sora looks stressed, saying Your computer's working really hard! Then the memory fills to 94% and it puffs up, stuffed, before relaxing when things calm down.",
     },
   },
   {
     title: "Peeking",
+    headline: "Push it past the edge and it peeks out.",
     body: [
       "Push it past the edge of your screen and it tucks in halfway, leaning out to peek at you.",
       "It only goes where you put it. It never wanders off on its own.",
@@ -144,13 +122,14 @@ const FEATURES: { title: string; body: string[]; clip: Clip }[] = [
       file: "peek",
       width: 440,
       height: 330,
-      show: 780,
+      show: 600,
       start: 3.5,
       alt: "Sora is dragged past the edge of a screen, tucks in halfway, says Peekaboo and follows the cursor with its eyes.",
     },
   },
   {
     title: "Customise",
+    headline: "Make it yours, then share it.",
     body: [
       "Right-click it for its panel: a short list of how it's set up, with a page each for its look, mood, size and more. Six of the shapes are hand-drawn characters.",
       "Share yours as a short code. A friend pastes it into their Blimo and gets the same buddy.",
@@ -241,30 +220,11 @@ function Loop({ clip, eager = false }: { clip: Clip; eager?: boolean }) {
       height={clip.height}
       role="img"
       aria-label={clip.alt}
-      className="mx-auto block h-auto w-full"
+      className="block h-auto w-full"
       style={{ maxWidth: `${clip.show / 16}rem` }}
     >
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
-  );
-}
-
-function ArrowRight({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      strokeLinecap="square"
-      aria-hidden
-    >
-      <path d="M2.5 7h9" />
-      <path d="M7.5 3l4 4-4 4" />
-    </svg>
   );
 }
 
@@ -422,7 +382,7 @@ function InstallDialog({ platform, release, onClose }: { platform: Platform | nu
 
 // Both downloads, yours first and filled in, each opening the steps for that computer as it starts. On
 // a phone an installer is no use, so the main button there copies the page's link instead.
-function Get({ release, centred = false }: { release: Release; centred?: boolean }) {
+function Get({ release }: { release: Release }) {
   const [copied, setCopied] = useState(false);
   const [installing, setInstalling] = useState<Platform | null>(null);
   const onMac = useOnMac();
@@ -434,226 +394,176 @@ function Get({ release, centred = false }: { release: Release; centred?: boolean
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // No clipboard access: the address is written out just below anyway.
+      // No clipboard access: the note under the button says where to go instead.
     }
   };
+  const first = downloadOf(release, platforms[0]);
+  const trust = [
+    "Free and open source",
+    release.version && `v${release.version}`,
+    "Windows 10 and 11",
+    release.mac && "macOS",
+    first.sizeMb && `${first.sizeMb} MB`,
+  ].filter(Boolean);
   return (
-    <div className={`flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 ${centred ? "md:justify-center" : ""}`}>
-      {platforms.map((platform, i) => (
-        <a
-          key={platform}
-          href={downloadOf(release, platform).download}
-          // The link itself starts the download; the steps open alongside it.
-          onClick={() => setInstalling(platform)}
-          className={`${i === 0 ? PRIMARY : OUTLINE} hidden sm:inline-flex`}
-        >
-          <span>{platform === "mac" ? "Download for Mac" : "Download for Windows"}</span>
-          {i === 0 && <ArrowRight className="transition-transform duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />}
+    <div className="get">
+      <div className="ctas">
+        {platforms.map((platform, i) => (
+          <a
+            key={platform}
+            href={downloadOf(release, platform).download}
+            // The link itself starts the download; the steps open alongside it.
+            onClick={() => setInstalling(platform)}
+            className={`${i === 0 ? "btn main" : "btn"} only-desk`}
+          >
+            {platform === "mac" ? "Download for Mac" : "Download for Windows"}{" "}
+            <span className="arw-d" aria-hidden>
+              ↓
+            </span>
+          </a>
+        ))}
+        <button type="button" onClick={copy} className="btn main only-phone" aria-live="polite">
+          {copied ? "Link copied" : "Copy link for your computer"}
+        </button>
+        <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn">
+          View on GitHub{" "}
+          <span className="arw-u" aria-hidden>
+            ↗
+          </span>
         </a>
-      ))}
-      <button type="button" onClick={copy} className={`${PRIMARY} inline-flex sm:hidden`}>
-        <span>{copied ? "Link copied" : "Copy link for your computer"}</span>
-      </button>
-      <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-        <span>View on GitHub</span>
-      </a>
+      </div>
+      <p className="trust">
+        {trust.map((t) => (
+          <span key={String(t)}>{t}</span>
+        ))}
+      </p>
+      <p className="note only-phone">Blimo runs on Windows and Mac. Open jaineel.dev/blimo on your computer to get it.</p>
       <InstallDialog platform={installing} release={release} onClose={() => setInstalling(null)} />
     </div>
   );
 }
 
-function Details({ release }: { release: Release }) {
-  const facts = [
-    release.version && `v${release.version}`,
-    "Windows 10 and 11",
-    release.mac && "macOS, Apple Silicon and Intel",
-    "Free and open source",
-  ];
-  return (
-    <>
-      <p className="mt-6 font-mono text-[0.65625rem] uppercase tracking-[0.22em] text-fg-dim">{facts.filter(Boolean).join(" · ")}</p>
-      <p className={`mt-4 max-w-[42ch] sm:hidden ${BODY}`}>
-        Blimo runs on Windows and Mac. Open jaineel.dev/blimo on your computer to get it.
-      </p>
-    </>
-  );
-}
+// Each one is said somewhere on this page or in the app's repo: the moods and shapes in the features, the idle
+// processor use and the admin rights in the questions.
+const PROOF: [string, string][] = [
+  ["21", "Moods, from happy to dizzy"],
+  ["6", "Hand-drawn characters to pick from"],
+  ["~2%", "Processor use while idle, on my PC"],
+  ["0", "Admin rights or special permissions"],
+];
 
 export default function BlimoPage({ release }: { release: Release }) {
-  const ready = true;
-  const reduceMotion = useReducedMotion();
-  // Sora starts out of sight past the edge, so it can't watch for itself; the closing section does.
-  const endRef = useRef<HTMLElement>(null);
-  const endInView = useInView(endRef, { once: true, amount: 0.35 });
-
-  // The name arrives a letter at a time, as the home greeting does, and Sora lands last as its full stop.
-  const letterDelay = (i: number) => 0.2 + i * 0.04;
-  const soraDelay = letterDelay(NAME.length) + 0.15;
-
   return (
-    <main className="relative flex min-h-svh flex-col overflow-x-clip bg-bg">
-      <style>{PAGE_SCALE}</style>
-      <motion.header {...opening(ready, 0.05)} className="px-7 pt-6 sm:px-10 sm:pt-8 md:px-14 md:pt-10">
-        <div className={`${COLUMN} flex items-center justify-between`}>
-          <Link
-            href="/"
-            className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-fg transition-colors duration-300 hover:text-accent"
-            aria-label="Back to jaineel.dev"
-          >
-            JK.
-          </Link>
-          <div className="flex items-center gap-7 sm:gap-8">
-            <Link
-              href="/#work"
-              className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-muted transition-colors duration-300 hover:text-accent"
-            >
-              Work
-            </Link>
-            <ThemeToggle />
+    <div className="prod">
+      <ProductBar
+        name="Blimo"
+        mark={<Buddy className="h-[26px] w-[26px]" />}
+        links={[
+          { href: "#features", label: "Features" },
+          { href: "#questions", label: "Questions" },
+        ]}
+        cta={{ href: "#download", label: "Download" }}
+      />
+
+      <main id="top">
+        <section className="wrap intro" aria-labelledby="blimo-h">
+          <p className="tag rise" style={rise(0)}>
+            <StatusBadge status={release.version ? `Live · v${release.version}` : "Live"} />
+          </p>
+          <div className="pitch">
+            <div>
+              <h1 id="blimo-h" className="rise" style={rise(1)}>
+                A tiny creature that lives on your desktop.
+              </h1>
+              <p className="sub rise" style={rise(2)}>
+                Give it a name and it grows a face of its own. It watches your cursor, reacts when you play with it and bops to your
+                music.
+              </p>
+              <div className="rise" style={rise(3)}>
+                <Get release={release} />
+              </div>
+            </div>
+            {/* The real thing, live: the same Sora as the app, its eyes on your cursor. Click it and it squints. */}
+            <figure className="mascot rise" style={rise(2)}>
+              <Buddy className="aspect-square w-full cursor-pointer" />
+              <figcaption>This is Sora. It&apos;s watching your cursor.</figcaption>
+            </figure>
           </div>
-        </div>
-      </motion.header>
-
-      <section className="px-7 pb-16 pt-20 sm:px-10 sm:pb-20 sm:pt-24 md:px-14 md:pb-28 md:pt-28">
-        <div className={`${COLUMN} md:text-center`}>
-          <div className="flex items-end gap-[0.06em] md:justify-center" style={{ fontSize: "clamp(2.75rem, 10vw, 9.5rem)" }}>
-            <h1 aria-label={NAME} className="font-display font-extrabold leading-[0.9] tracking-[-0.045em] text-fg">
-              {NAME.split("").map((letter, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden
-                  className="inline-block"
-                  initial={{ opacity: 0, y: "0.25em", filter: "blur(4px)" }}
-                  animate={ready ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
-                  transition={{ duration: 0.7, ease: EASE, delay: letterDelay(i) }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </h1>
-            <motion.div
-              className="mb-[0.06em] shrink-0"
-              initial={{ opacity: 0, scale: 0.4, filter: "blur(4px)" }}
-              animate={ready ? { opacity: 1, scale: 1, filter: "blur(0px)" } : undefined}
-              transition={{ duration: 0.8, ease: EASE, delay: soraDelay }}
-            >
-              <Buddy className="h-[0.62em] w-[0.62em] cursor-pointer" />
-            </motion.div>
-          </div>
-
-          <motion.p
-            {...opening(ready, soraDelay + 0.1)}
-            className="mt-6 max-w-[42ch] font-display text-[1.05rem] font-medium leading-[1.18] tracking-[-0.018em] text-fg-muted sm:mt-8 sm:max-w-[34ch] md:mx-auto md:text-balance sm:text-[clamp(1.25rem,2.6vw,2rem)]"
-          >
-            A tiny creature that lives on your desktop. Give it a name and it grows a face of its own.
-          </motion.p>
-
-          <motion.div {...opening(ready, soraDelay + 0.25)} className="mt-12 sm:mt-16">
-            <Get release={release} centred />
-            <Details release={release} />
-          </motion.div>
-
-          <motion.div {...opening(ready, soraDelay + 0.4)} className="mt-16 sm:mt-24">
+          <div className="media show rise" style={rise(4)}>
             <Loop clip={HERO_CLIP} eager />
-          </motion.div>
-        </div>
-      </section>
+          </div>
 
-      {FEATURES.map((feature, i) => {
-        // Text and clip swap sides every other section on wider screens, so the page has a rhythm.
-        const flip = i % 2 === 1;
-        return (
-          <section key={feature.title} className={SECTION}>
-            <div
-              className={`grid ${COLUMN} grid-cols-1 items-center gap-y-10 md:gap-x-16 ${
-                flip ? "md:grid-cols-[1fr_minmax(0,26rem)]" : "md:grid-cols-[minmax(0,26rem)_1fr]"
-              }`}
-            >
-              <div className={flip ? "md:order-2" : undefined}>
-                <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
-                  {feature.title}
-                </motion.h2>
-                {feature.body.map((line, j) => (
-                  <motion.p key={line} {...onScroll(0.07 * (j + 1))} className={`mt-6 max-w-[48ch] ${BODY}`}>
-                    {line}
-                  </motion.p>
+          <div className="proof rise" style={rise(5)}>
+            {PROOF.map(([big, label]) => (
+              <div key={label}>
+                <b>{big}</b>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap feats" id="features" aria-label="Features">
+          {FEATURES.map((feature) => (
+            <article key={feature.title} className="feat">
+              <div className="copy">
+                <p className="label">{feature.title}</p>
+                <h2>{feature.headline}</h2>
+                {feature.body.map((line) => (
+                  <p key={line}>{line}</p>
                 ))}
               </div>
-              <motion.div {...onScroll(0.14)} className={flip ? "md:order-1" : undefined}>
+              <div className="media">
                 <Loop clip={feature.clip} />
-              </motion.div>
-            </div>
-          </section>
-        );
-      })}
+              </div>
+            </article>
+          ))}
+        </section>
 
-      <section className={SECTION}>
-        <div className={COLUMN}>
-          <motion.h2 {...onScroll()} className={TITLE} style={TITLE_SIZE}>
-            Questions
-          </motion.h2>
-          <dl className="mt-10 grid grid-cols-1 gap-9 sm:mt-14 sm:gap-10 md:grid-cols-2 md:gap-x-16 xl:grid-cols-3">
-            {QUESTIONS.map(([question, answer], i) => (
-              <motion.div key={question} {...onScroll(0.05 * i)}>
-                <dt className="font-display text-[clamp(1.125rem,1.7vw,1.4rem)] font-semibold leading-[1.2] tracking-[-0.015em] text-fg">
-                  {question}
-                </dt>
-                <dd className={`mt-3 ${BODY}`}>{answer}</dd>
-              </motion.div>
-            ))}
-          </dl>
+        <section className="wrap" id="questions" aria-labelledby="blimo-q">
+          <div className="faq">
+            <h2 id="blimo-q">Before you install</h2>
+            <dl>
+              {QUESTIONS.map(([question, answer]) => (
+                <div key={question}>
+                  <dt>{question}</dt>
+                  <dd>{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="close" id="download" aria-labelledby="blimo-get">
+          <div className="wrap">
+            <h2 id="blimo-get">{release.mac ? "Free for Windows and Mac." : "Free for Windows."}</h2>
+            <Get release={release} />
+            <p className="aside">I built Blimo (first called DesktopBuddy) with help from AI, and I&apos;m still adding to it.</p>
+          </div>
+          {/* Sora, tucked in behind the edge of the page and peeking out, the way it does past the edge of a screen. */}
+          <div className="peek">
+            <Buddy className="aspect-square w-full cursor-pointer" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="wrap">
+        <div className="pfoot">
+          <span>
+            Made by <Link href="/">Jaineel Khatri</Link>
+          </span>
+          <nav aria-label="More about Blimo">
+            <Link href="/work/blimo">How I built it</Link>
+            <a href={`${GITHUB}/releases`} target="_blank" rel="noopener noreferrer">
+              Releases
+            </a>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <ThemeToggle />
+          </nav>
         </div>
-      </section>
-
-      <section ref={endRef} className="relative px-7 pb-10 pt-16 sm:px-10 sm:pb-12 sm:pt-20 md:px-14 md:pb-14 md:pt-28">
-        {/* Sora, tucked in behind the edge of the page and peeking out, the way it does on a desktop. */}
-        <motion.div
-          className="pointer-events-auto absolute right-0 top-[18%] w-[clamp(84px,11vw,150px)]"
-          initial={reduceMotion ? { x: "45%", rotate: -10 } : { x: "100%", rotate: 0 }}
-          animate={endInView ? { x: "45%", rotate: -10 } : undefined}
-          transition={{ duration: 1.1, ease: EASE, delay: 0.5 }}
-        >
-          <Buddy className="aspect-square w-full cursor-pointer" />
-        </motion.div>
-
-        <div className={`${COLUMN} md:text-center`}>
-          <motion.h2
-            initial={{ opacity: 0, y: 80, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.9, ease: EASE }}
-            className="font-display font-extrabold leading-[0.98] tracking-[-0.035em] text-fg"
-            style={{ fontSize: "clamp(2rem, 5vw, 4.5rem)" }}
-          >
-            Free for Windows and Mac.
-          </motion.h2>
-          <motion.div {...onScroll(0.3)} className="mt-10 sm:mt-12">
-            <Get release={release} centred />
-            <Details release={release} />
-          </motion.div>
-          <motion.p {...onScroll(0.4)} className={`mt-10 max-w-[52ch] md:mx-auto md:text-balance ${BODY}`}>
-            I built Blimo (first called DesktopBuddy) with help from AI, and I&apos;m still adding to it.
-          </motion.p>
-
-          <motion.div
-            {...onScroll(0.45)}
-            className="mt-20 flex flex-col gap-4 sm:mt-28 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <Link
-              href="/"
-              className="group inline-flex items-baseline gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-fg-muted transition-colors duration-300 hover:text-accent"
-            >
-              <span>Back to jaineel.dev</span>
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-            <span className="font-mono text-[0.65625rem] uppercase tracking-[0.22em] text-fg-dim">
-              © {new Date().getFullYear()} Jaineel Khatri
-            </span>
-          </motion.div>
-        </div>
-      </section>
-    </main>
+      </footer>
+    </div>
   );
 }

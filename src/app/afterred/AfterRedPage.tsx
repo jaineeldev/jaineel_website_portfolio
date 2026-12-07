@@ -285,17 +285,17 @@ export default function AfterRedPage() {
                   className="themed-dark"
                   src="/afterred/report-top-dark.webp"
                   width={1920}
-                  height={1340}
+                  height={1460}
                   sizes="(min-width: 820px) 640px, 100vw"
-                  alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots."
+                  alt="The afterred-check report for vitejs/vite: 16 of 25 failed runs (64%) failed with an error that also happened on another commit. A bar splits them into 10 possibly flaky, 6 that keep coming back and 9 on one commit only. The top item is a Windows HMR test that timed out on 11 commits and passed with no code change once, with its error and a chart of failures per day."
                 />
                 <Image
                   className="themed-light"
                   src="/afterred/report-top-light.webp"
                   width={1920}
-                  height={1340}
+                  height={1460}
                   sizes="(min-width: 820px) 640px, 100vw"
-                  alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots."
+                  alt="The afterred-check report for vitejs/vite: 16 of 25 failed runs (64%) failed with an error that also happened on another commit. A bar splits them into 10 possibly flaky, 6 that keep coming back and 9 on one commit only. The top item is a Windows HMR test that timed out on 11 commits and passed with no code change once, with its error and a chart of failures per day."
                 />
               </div>
               <figcaption>Real output, its web report, vitejs/vite, 27–30 Nov 2026</figcaption>

@@ -160,8 +160,8 @@ export const projects: Project[] = [
       src: "/afterred/report-top-dark.webp",
       srcLight: "/afterred/report-top-light.webp",
       width: 1920,
-      height: 1340,
-      alt: "The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. The top repeat is a Windows HMR test that timed out on 10 commits and passed on a re-run once, shown as a timeline of dots.",
+      height: 1460,
+      alt: "The afterred-check report for vitejs/vite: 16 of 25 failed runs (64%) failed with an error that also happened on another commit. A bar splits them into 10 possibly flaky, 6 that keep coming back and 9 on one commit only. The top item is a Windows HMR test that timed out on 11 commits and passed with no code change once, with its error and a chart of failures per day.",
       caption: "Real output: afterred-check’s web report on Vite’s failed runs, 27 to 30 November 2026. The desktop app isn’t built yet.",
     },
     // The logo, not a capture: there's no desktop app to capture yet.

@@ -96,15 +96,15 @@ export default function Work({ blimoVersion }: { blimoVersion?: string }) {
                 className="themed-dark"
                 src="/afterred/report-top-dark.webp"
                 width={1920}
-                height={1340}
-                alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. Top repeat: a Windows HMR test that timed out on 10 commits and passed on a re-run once."
+                height={1460}
+                alt="The afterred-check report for vitejs/vite: 16 of 25 failed runs (64%) failed with an error that also happened on another commit. Top item: a Windows HMR test that timed out on 11 commits and passed with no code change once."
               />
               <Image
                 className="themed-light"
                 src="/afterred/report-top-light.webp"
                 width={1920}
-                height={1340}
-                alt="The afterred-check report for vitejs/vite: 15 of 25 failed runs (60%) failed with an error that also happened on another commit. Top repeat: a Windows HMR test that timed out on 10 commits and passed on a re-run once."
+                height={1460}
+                alt="The afterred-check report for vitejs/vite: 16 of 25 failed runs (64%) failed with an error that also happened on another commit. Top item: a Windows HMR test that timed out on 11 commits and passed with no code change once."
               />
             </div>
           </div>

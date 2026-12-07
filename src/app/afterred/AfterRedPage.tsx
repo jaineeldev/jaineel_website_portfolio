@@ -14,24 +14,11 @@ const GITHUB = "https://github.com/jaineeldev/afterred";
 const STORY_FORM = `${GITHUB}/issues/new?template=ci-failure-story.yml`;
 const CLI = `${GITHUB}/tree/main/cli#readme`;
 
-// Real output from afterred-check explaining one failed Vite pull request run (4 Dec 2026), with lines shortened to fit.
-// The list of commits it printed is left out, because it names people.
-const EXPLAIN = `$ node src/cli.ts <link to a failed run>
-
-Probably not your change
-This error already happened on 4 earlier
-commits, and went away on a re-run once.
-
-WHAT FAILED
- 1  FAIL hmr.spec.ts > acceptExports > …
-    Error: Timeout waiting for browser logs
-    Historical pattern · 4 earlier commits
-    passed on re-run 1× · first seen yesterday
-
-COMPARED WITH
-  Run #33937: the last run of "CI" on this
-  branch (pull_request) that passed before
-  this one, 2 hours earlier.`;
+// Real output: afterred-check's web page for one failed Vite pull request run (run on 7 Dec 2026, the run is from 4 Dec).
+// Made from assets/afterred-check-explain-*.png in the afterred repo, cut off above the footer. Its list of commits is
+// hidden, because it names people.
+const EXPLAIN_ALT =
+  "afterred-check's page for Vite run #33938: Probably not your change. Four amber dots and a red one show the same Windows hmr.spec.ts timeout on 4 earlier commits, then this run; it went away on a re-run twice. Below it, the last passed run, #33937, two hours earlier, with 1 commit and 2 files from the pull request and 180 commits from main left out, and the one possible factor: GitHub updated the Windows runner image.";
 
 /** A piece of the concept mockup, in a frame. `show` is the widest it's drawn, in px. */
 type Shot = { src: string; width: number; height: number; show: number; alt: string };
@@ -78,7 +65,7 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     body: [
       "Commits, lockfile and dependency versions, job durations and the runner image, each one a finding with its evidence.",
       "Every finding says how sure it is: Confirmed, Possible factor, Historical pattern or Unknown. No guesses dressed up as answers.",
-      "afterred-check already does this for commits, dependency versions, lockfiles and workflow files. Job durations and the runner image are still to come.",
+      "afterred-check already does this for commits, dependency versions, lockfiles, workflow files and the runner image. Job durations are still to come.",
     ],
     shot: {
       src: "/afterred/findings.webp",
@@ -324,13 +311,31 @@ export default function AfterRedPage() {
                 whether the error happened on earlier commits, which earlier run passed, and what changed since then.
               </p>
               <p>
-                It lists the commits in between and any dependency, lockfile or workflow changes, each labelled by how sure it is. If
-                the branch was updated from main in the meantime, it says so, so a long list doesn&apos;t look like evidence.
+                It lists what changed in between, each labelled by how sure it is: dependency versions, lockfiles, workflow files,
+                and whether GitHub updated the runner image the job ran on. For a pull request, it keeps only the pull
+                request&apos;s own changes, so 180 commits merged in from main don&apos;t bury the two files that matter.
               </p>
             </div>
             <figure className="media">
-              <pre className="out">{EXPLAIN}</pre>
-              <figcaption>Real output, a vitejs/vite pull request run, 4 Dec 2026</figcaption>
+              <div className="pin">
+                <Image
+                  className="themed-dark"
+                  src="/afterred/explain-dark.webp"
+                  width={1920}
+                  height={2110}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt={EXPLAIN_ALT}
+                />
+                <Image
+                  className="themed-light"
+                  src="/afterred/explain-light.webp"
+                  width={1920}
+                  height={2110}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt={EXPLAIN_ALT}
+                />
+              </div>
+              <figcaption>Real output, its page for one vitejs/vite pull request run, Dec 2026</figcaption>
             </figure>
           </article>
 

@@ -220,7 +220,7 @@ export const projects: Project[] = [
       },
       {
         label: "Where it stands",
-        text: "afterred-check, a command-line tool, works today. Point it at any GitHub repo and it lists the failures that keep coming back, or give it one failed run and it says whether the error happened before, which earlier run passed, and what changed since: commits, dependency versions, lockfiles and workflow files. The name, logo, interface mockups and roadmap for the desktop app are done, and the app build starts in 2027.",
+        text: "afterred-check, a command-line tool, works today. Point it at any GitHub repo and it lists the failures that keep coming back, or give it one failed run and it says whether the error happened before, which earlier run passed, and what changed since: commits, dependency versions, lockfiles, workflow files and the runner image. For a pull request it lists only the pull request's own changes, and it can save the answer as a web page. The name, logo, interface mockups and roadmap for the desktop app are done, and the app build starts in 2027.",
       },
     ],
   },

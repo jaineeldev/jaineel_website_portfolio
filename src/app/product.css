@@ -89,6 +89,10 @@
    --color-raise, so the frame makes them read as panels instead of odd boxes. */
 .prod .media { margin: 0; }
 .prod .media video, .prod .media img { display: block; width: 100%; height: auto; }
+/* The rule above is stronger than globals.css's theme swap, so a themed pair needs the swap repeated here. */
+.prod .media img.themed-light { display: none; }
+:root[data-theme="light"] .prod .media img.themed-dark { display: none; }
+:root[data-theme="light"] .prod .media img.themed-light { display: block; }
 .prod .media .pin, .prod .media video { border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-raise); }
 .prod .media .pin { overflow: hidden; }
 .prod .media figcaption { margin-top: 10px; font: 400 10.5px / 1.6 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-dim); }

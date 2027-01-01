@@ -20,73 +20,76 @@ const CLI = `${GITHUB}/tree/main/cli#readme`;
 const EXPLAIN_ALT =
   "afterred-check's page for Vite run #33938: Probably not your change. Four amber dots and a red one show the same Windows hmr.spec.ts timeout on 4 earlier commits, then this run; it went away on a re-run twice. Below it, the last passed run, #33937, two hours earlier, with 1 commit and 2 files from the pull request and 180 commits from main left out, and the one possible factor: GitHub updated the Windows runner image.";
 
+// The mockup shots come from the afterred repo's private/app-plan/app-screens.html (1 Jan 2027): screen 10 for the
+// workspace and the verdict, 11 for compare and findings, 09 for the failure, 14 for the log, 02 for the sign-in.
+
 /** A piece of the concept mockup, in a frame. `show` is the widest it's drawn, in px. */
 type Shot = { src: string; width: number; height: number; show: number; alt: string };
 
 const HERO_SHOT: Shot = {
   src: "/afterred/workspace.webp",
   width: 2400,
-  height: 1800,
+  height: 1491,
   show: 1280,
-  alt: "The AfterRed run workspace: a verdict card saying Probably not your change at the top, a failed run's job timeline and highlighted log below it, and findings about what changed since the last passing run on the right.",
+  alt: "A failed run in AfterRed. It says Probably not your change: this exact error failed on 5 earlier commits, and each of them passed when it was re-run. Below are the lines that failed, and on the right the last run that passed, with 3 commits and 5 files between them.",
 };
 
 const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
   {
     title: "A straight answer first",
     body: [
-      "Before any logs, AfterRed will tell you what it thinks: probably your change, probably flaky, or a known problem that keeps coming back.",
+      "Before any logs, AfterRed will tell you what it thinks: it's probably not your change, because it's seen this before, or this one looks new.",
       "The evidence sits right under it, so you can check its working. It says “probably” because these are patterns, not proof.",
     ],
     shot: {
       src: "/afterred/verdict.webp",
-      width: 1720,
-      height: 496,
-      show: 860,
-      alt: "A verdict card: Probably not your change. This exact failure has happened 7 times in the last 30 days on 6 different commits and passed on re-run 5 times. One thing did change in this commit, a Prisma version bump, so if it still fails after a re-run, start there.",
+      width: 1500,
+      height: 536,
+      show: 750,
+      alt: "Probably not your change. This exact error failed on 5 earlier commits, on main and one other branch, and each of them passed when it was re-run. 7 times since 31 October, 5 earlier commits, 5 passed on re-run.",
     },
   },
   {
     title: "Compared with the last green run",
     body: [
       "When a run fails, AfterRed will find the last run that passed on the same workflow, branch and event, and tell you why it picked that one. If the guess is wrong, you change it.",
-      "Then it lines the two up: which job failed, and how much slower it ran this time. Picking that run already works in afterred-check; lining up the jobs and their timings is still to come.",
+      "Then it shows what's between the two: how many commits, how many files and how much time. That already works in afterred-check; picking a different run to compare with is still to come.",
     ],
     shot: {
       src: "/afterred/compare.webp",
-      width: 2400,
-      height: 564,
-      show: 1100,
-      alt: "The top of the run workspace: Compared with #1838, main, passed, the nearest green ancestor on the same workflow and event, above a job timeline where test (integration) is red and 1 minute 43 seconds slower.",
+      width: 1640,
+      height: 348,
+      show: 820,
+      alt: "The last run that passed, #1838, joined by a dashed line to this failed run, #1842, with 3 commits, 5 files and 1 day between them. Below, why it was picked: it's the newest passed CI run on main from a push. A button offers to compare with another run.",
     },
   },
   {
     title: "What changed, and how sure",
     body: [
-      "Commits, lockfile and dependency versions, job durations and the runner image, each one a finding with its evidence.",
+      "Commits, dependency versions, lockfiles, workflow files and the runner image, each one a finding with its evidence.",
       "Every finding says how sure it is: Confirmed, Possible factor, Historical pattern or Unknown. No guesses dressed up as answers.",
-      "afterred-check already does this for commits, dependency versions, lockfiles, workflow files and the runner image. Job durations are still to come.",
+      "afterred-check already finds all of these. The app will put them on one screen, next to the failure.",
     ],
     shot: {
       src: "/afterred/findings.webp",
-      width: 648,
-      height: 1310,
-      show: 380,
-      alt: "Four findings: a historical pattern (the same error in 7 runs this month), a possible factor (the lockfile changed), a confirmed one (the job took 1 minute 43 seconds longer) and an unknown (the baseline's cache result).",
+      width: 1400,
+      height: 742,
+      show: 700,
+      alt: "Four findings: two possible factors (Prisma went from 6.1.0 to 6.2.0, and 3 files changed in the failing test's folder), one confirmed (the runner image is the same as in the passed run) and one unknown (why the local server dropped the connection, because the log has nothing from it).",
     },
   },
   {
     title: "Seen it before?",
     body: [
-      "AfterRed fingerprints every failure, ignoring the parts that change between runs, like timestamps and IDs. So it can tell a new failure from the flaky test that's failed seven times this month. This part already works, in afterred-check.",
-      "Each failure gets its own page, a bit like an issue in Sentry: every time it happened, whether a re-run fixed it, and what those runs have in common.",
+      "AfterRed fingerprints every failure, ignoring the parts that change between runs, like timestamps and IDs. So it can tell a new failure from the flaky test that's failed seven times already. This part already works, in afterred-check.",
+      "Each failure gets its own page, a bit like an issue in Sentry: every time it happened, on which branch, and whether it passed when it was re-run.",
     ],
     shot: {
       src: "/afterred/failure.webp",
-      width: 2400,
-      height: 1800,
-      show: 1100,
-      alt: "The failure history page for ECONNRESET in checkout, creates order: seen 7 times, passed on re-run 5 of 6, first seen 31 October, a 30-day strip of the days it failed, a table of every run it failed in, and what every occurrence has in common.",
+      width: 1400,
+      height: 1248,
+      show: 700,
+      alt: "One error's history, ECONNRESET in checkout, creates order: all 5 attempted re-runs passed. It happened 7 times on 6 commits and 2 branches since 31 October, in 158 runs of its job. A timeline with a row for each branch shows each failure among the runs that passed, above a list of every time it happened.",
     },
   },
   {
@@ -97,10 +100,10 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     ],
     shot: {
       src: "/afterred/log.webp",
-      width: 1719,
-      height: 565,
-      show: 900,
-      alt: "A log viewer opened at line 9,214 of 18,422, with Error: read ECONNRESET and the line after it highlighted.",
+      width: 1636,
+      height: 864,
+      show: 818,
+      alt: "A log opened at line 1,285 of 1,331, with the FetchError highlighted. A note under it says the same error happened on 5 earlier commits, and each passed when it was re-run.",
     },
   },
   {
@@ -111,10 +114,10 @@ const FEATURES: { title: string; body: string[]; shot: Shot }[] = [
     ],
     shot: {
       src: "/afterred/signin.webp",
-      width: 960,
-      height: 832,
-      show: 520,
-      alt: "The Connect GitHub card: open github.com/login/device, enter a one-time code, and approve read access to Actions and code.",
+      width: 1980,
+      height: 1320,
+      show: 820,
+      alt: "The Connect GitHub screen: a one-time code to enter at github.com/login/device. Beside it, the read-only access it asks for: Actions, Contents and Metadata. It can't change your code or see your password.",
     },
   },
 ];

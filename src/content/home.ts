@@ -41,7 +41,7 @@ export const BLIMO = {
   pitch: "A free desktop pet for Windows and Mac. Its face is made from its name.",
   stack: "Electron · React · TypeScript",
   // GitHub's counts as of 1 December 2026: 9 releases from 9 October to 26 November, 72 installer downloads.
-  numbers: "9 releases in seven weeks · 60+ installer downloads on GitHub, some of them Windows auto-updates",
+  numbers: "9 releases in the first seven weeks · 60+ installer downloads on GitHub, some of them Windows auto-updates",
   underneath: [
     {
       what: "A see-through window must not swallow clicks",

@@ -7,7 +7,7 @@ import "@/app/product.css";
 export const metadata: Metadata = {
   title: "Blimo",
   description:
-    "A tiny creature that lives on your desktop, on Windows and Mac. It watches your cursor, reacts when you play with it, bops to your music and looks like no one else's. Free.",
+    "A tiny creature that lives on your desktop, on Windows and Mac. It watches your cursor, bops to your music, works beside you while you focus and looks like no one else's. Free.",
   alternates: { canonical: "/blimo" },
 };
 

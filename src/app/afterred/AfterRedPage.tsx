@@ -14,11 +14,11 @@ const GITHUB = "https://github.com/jaineeldev/afterred";
 const STORY_FORM = `${GITHUB}/issues/new?template=ci-failure-story.yml`;
 const CLI = `${GITHUB}/tree/main/cli#readme`;
 
-// Real output: afterred-check's web page for one failed Vite pull request run (run on 7 Dec 2026, the run is from 4 Dec).
+// Real output: afterred-check's web page for one failed Vite pull request run (made on 1 Jan 2027, the run is from 4 Dec 2026).
 // Made from assets/afterred-check-explain-*.png in the afterred repo, cut off above the footer. Its list of commits is
 // hidden, because it names people.
 const EXPLAIN_ALT =
-  "afterred-check's page for Vite run #33938: Probably not your change. Four amber dots and a red one show the same Windows hmr.spec.ts timeout on 4 earlier commits, then this run; it went away on a re-run twice. Below it, the last passed run, #33937, two hours earlier, with 1 commit and 2 files from the pull request and 180 commits from main left out, and the one possible factor: GitHub updated the Windows runner image.";
+  "afterred-check's page for Vite run #33938: Probably not your change. Eight amber dots and a red one show the same Windows hmr.spec.ts timeout on 8 earlier commits, then this run; it went away on a re-run once. Below it, the last passed run, #33937, two hours earlier, with 1 commit and 2 files in the pull request since then, and the one possible factor: GitHub updated the Windows runner image. main was the same in both runs.";
 
 // The mockup shots come from the afterred repo's private/app-plan/app-screens.html (1 Jan 2027): screen 10 for the
 // workspace and the verdict, 11 for compare and findings, 09 for the failure, 14 for the log, 02 for the sign-in.
@@ -315,8 +315,8 @@ export default function AfterRedPage() {
               </p>
               <p>
                 It lists what changed in between, each labelled by how sure it is: dependency versions, lockfiles, workflow files,
-                and whether GitHub updated the runner image the job ran on. For a pull request, it keeps only the pull
-                request&apos;s own changes, so 180 commits merged in from main don&apos;t bury the two files that matter.
+                and whether GitHub updated the runner image the job ran on. For a pull request, it lists the
+                pull request&apos;s own changes, and anything new on main separately, because GitHub tests the two merged together.
               </p>
             </div>
             <figure className="media">
@@ -325,7 +325,7 @@ export default function AfterRedPage() {
                   className="themed-dark"
                   src="/afterred/explain-dark.webp"
                   width={1920}
-                  height={2110}
+                  height={2256}
                   sizes="(min-width: 820px) 640px, 100vw"
                   alt={EXPLAIN_ALT}
                 />
@@ -333,7 +333,7 @@ export default function AfterRedPage() {
                   className="themed-light"
                   src="/afterred/explain-light.webp"
                   width={1920}
-                  height={2110}
+                  height={2256}
                   sizes="(min-width: 820px) 640px, 100vw"
                   alt={EXPLAIN_ALT}
                 />

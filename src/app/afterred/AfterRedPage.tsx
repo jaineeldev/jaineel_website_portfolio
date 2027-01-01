@@ -20,6 +20,9 @@ const CLI = `${GITHUB}/tree/main/cli#readme`;
 const EXPLAIN_ALT =
   "afterred-check's page for Vite run #33938: Probably not your change. Eight amber dots and a red one show the same Windows hmr.spec.ts timeout on 8 earlier commits, then this run; it went away on a re-run once. Below it, the last passed run, #33937, two hours earlier, with 1 commit and 2 files in the pull request since then, and the one possible factor: GitHub updated the Windows runner image. main was the same in both runs.";
 
+const NEW_ALT =
+  "afterred-check's page for Vite run #34897: New failure. The error wasn't found on any earlier commit, going back to 24 December, and it points at runner.spec.ts line 79, a line this pull request changed. The line of code is shown under the lint error. It's compared with run #34807, the last passed run on main, 7 days earlier.";
+
 // The mockup shots come from the afterred repo's private/app-plan/app-screens.html (1 Jan 2027): screen 10 for the
 // workspace and the verdict, 11 for compare and findings, 09 for the failure, 14 for the log, 02 for the sign-in.
 
@@ -339,6 +342,42 @@ export default function AfterRedPage() {
                 />
               </div>
               <figcaption>Real output, its page for one vitejs/vite pull request run, Dec 2026</figcaption>
+            </figure>
+          </article>
+
+          <article className="feat">
+            <div className="copy">
+              <p className="label">Works today</p>
+              <h2>If it&apos;s new, see where to look.</h2>
+              <p>
+                Some failures are new. If the error names a line the pull request changed, afterred-check says so first and shows
+                you that line.
+              </p>
+              <p>
+                The file and line have to match exactly, or it doesn&apos;t point at a line. It&apos;s a place to start, not proof of
+                the cause.
+              </p>
+            </div>
+            <figure className="media">
+              <div className="pin">
+                <Image
+                  className="themed-dark"
+                  src="/afterred/new-dark.webp"
+                  width={1920}
+                  height={1862}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt={NEW_ALT}
+                />
+                <Image
+                  className="themed-light"
+                  src="/afterred/new-light.webp"
+                  width={1920}
+                  height={1862}
+                  sizes="(min-width: 820px) 640px, 100vw"
+                  alt={NEW_ALT}
+                />
+              </div>
+              <figcaption>Real output, a vitejs/vite pull request run, 1 Jan 2027</figcaption>
             </figure>
           </article>
 

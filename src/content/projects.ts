@@ -71,7 +71,7 @@ export const projects: Project[] = [
       ["Cost", "Free"],
       // GitHub's counts: 9 releases from 9 Oct to 26 Nov 2026, 72 installer downloads by 1 Dec (some are Windows
       // auto-updates). "60+" stays true as the count grows.
-      ["Shipped", "9 releases in seven weeks"],
+      ["Shipped", "9 releases in the first seven weeks"],
       ["Downloads", "60+ on GitHub"],
     ],
     links: [
@@ -132,6 +132,7 @@ export const projects: Project[] = [
       {
         label: "Releases",
         releases: [
+          { text: "v1.4.0 · Focus timer with breaks, and gentle reminders", date: "Jan 2027" },
           { text: "v1.3.0 · A new settings panel, and share your buddy with a code", date: "26 Nov" },
           { text: "v1.2.1 · Mac fixes: goes anywhere on screen, drags first time, opens without a “damaged” warning", date: "10 Nov" },
           { text: "v1.2.0 · macOS support, Apple Silicon and Intel", date: "25 Oct" },

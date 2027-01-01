@@ -63,6 +63,22 @@ const FEATURES: { title: string; headline: string; body: string[]; clip: Clip }[
     },
   },
   {
+    title: "Focus",
+    headline: "It gets to work when you do.",
+    body: [
+      "Start a focus timer and it gets out a little laptop and works beside you, with the time left right underneath. It keeps quiet until you're done, then asks if you'd like a break.",
+      "It can also remind you to drink some water, have a stretch or go to bed. Reminders are off until you turn them on.",
+    ],
+    clip: {
+      file: "focus",
+      width: 440,
+      height: 350,
+      show: 600,
+      start: 2,
+      alt: "Sora gets out a little laptop and starts typing, with a 25-minute countdown underneath, sped through here. When time's up it smiles and says That's 25 minutes! Time for a breather? The cursor clicks Take 5 and a 5-minute break starts counting down.",
+    },
+  },
+  {
     title: "Music",
     headline: "It bops along to your music.",
     body: [
